@@ -14,7 +14,7 @@ Notation for this experiment: `B_rec,ℓ(m)` is the least unrestricted `b` from 
 proportional mod `ℓ^m` along `b ↦ b+2`. Concretely,
 `p((ℓ^{b+2}n+1)/24) ≡ K · p((ℓ^b n+1)/24) (mod ℓ^m)` for all `n`, at `b = m`.
 
-* **Known.** Atkin–O'Brien (1967) prove the recurrence at `b=m`. Boylan–Webb (Trans. AMS 2013) prove `b_ℓ(m) ≤ 2m − 1`
+* **Known.** Atkin–O'Brien (1967) prove the recurrence at `b=m` for `ℓ = 13`. Boylan–Webb (Trans. AMS 2013) prove `b_ℓ(m) ≤ 2m − 1`
   for all `ℓ ≥ 5` (assuming `d_ℓ = 0`, verified for `ℓ ≤ 1300`), and remark that this bound is sharp in all
   computed cases with `ℓ ≥ 29`. For example, `b₂₉(2) = 3` and `b₂₉(3) = 5`.
 * **New numerics** (`scripts/frontier/`, `p(n) mod 17⁵·19⁴·23⁴` for `n ≤ 10⁸` by FLINT series inversion).

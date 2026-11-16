@@ -1516,8 +1516,8 @@ the congruence mod 13 holds only for c ≡ 6, and every c mod 169 fails within 1
 ### Boylan–Webb's threshold at every prime 61 ≤ ℓ ≤ 139, at every precision
 
 `RankRAt61.bEll_61`, …, `RankRAt139.bEll_139` prove b_ℓ(m) = 2m−1 for every m ≥ 1 at
-ℓ = 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113. With the earlier files, **b_ℓ(m) is now known exactly for every m at every prime
-13 ≤ ℓ ≤ 139**. Boylan–Webb computed b_ℓ(2) for ℓ ≤ 89 and nothing beyond m = 3.
+ℓ = 61, 67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137, 139. With the earlier files, **b_ℓ(m) is now known exactly for every m at every prime
+13 ≤ ℓ ≤ 139**. Boylan–Webb's computations cover only small m (m = 2 up to ℓ = 89, m ≥ 3 only at ℓ ≤ 29; see [LIT_CHECK](LIT_CHECK.md)).
 
 From 61 on the odd recurrence has order r ≥ 3 (r = d − s, with d = dim S_{ℓ−1} and s the number
 of low coefficients killed by D). The generic order-r stack:
@@ -1562,7 +1562,7 @@ generator bug (pentagonal series cut at |k| ≤ 600), now fixed; data at ℓ ≤
 
 [RankSAt53](../RamanujanTau/FiniteArithmetic/RankSAt53.lean) and
 [RankSAt59](../RamanujanTau/FiniteArithmetic/RankSAt59.lean) prove b_ℓ(m) = 2m−1 for every m ≥ 1 at
-ℓ = 53, 59 (`bEll_53`, `bEll_59`). Boylan–Webb computed b_ℓ(2) for ℓ ≤ 89 and nothing beyond m = 3.
+ℓ = 53, 59 (`bEll_53`, `bEll_59`). Boylan–Webb's computations cover only small m (m = 2 up to ℓ = 89, m ≥ 3 only at ℓ ≤ 29; see [LIT_CHECK](LIT_CHECK.md)).
 
 These are the first primes with dim S_{ℓ−1} = 4 and dim K̄ = 2. Because 2ℓ < δ = (ℓ²−1)/24, D kills
 a₀, a₁, a₂, so the odd series reduce into the plane a₁ = a₂ = 0 and still satisfy a second-order

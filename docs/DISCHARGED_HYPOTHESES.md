@@ -18,7 +18,7 @@ Evidence levels: (1) Lean, axiom-clean; (2) Lean, conditional on named hypothese
 | `TauHeckeMaster` | already global: `HeckeQExp.tauHeckeMaster` | `heckeData` | (1). Re-exported as `tauHeckeMaster_holds`. |
 | `TauHeckeRecurrence`, `TauMultiplicative` | already global: `instTauHeckeRecurrenceOfMaster`, `instTauMultiplicativeOfMaster` | the master identity | (1). Re-exported as `tauHeckeRecurrence_holds` and `tauMultiplicative_holds`. Files that only use `[TauHeckeRecurrence]` or `[TauMultiplicative]` (Gegenbauer, HeckePowers, EulerFactor, LehmerReduction, Multiplicativity) are discharged once `HeckeQExp` is imported. |
 | `TauMod691` | already global: `TauModular.tauMod691` | — | (1) |
-| `TauMod27`, `TauMod2_8`, `TauMod2_11` | — | handled by the LehmerSmall agent | not touched here |
+| `TauMod27`, `TauMod2_8`, `TauMod2_11` | — | global instances proved: `LehmerSmall/TauModInstances.lean` (`instTauMod27`, `instTauMod2_8`), `KolbergTau/Main.lean` (`instTauMod2_11`) | discharged |
 
 ## 2. Named Prop hypotheses: where used, discharged by, unconditional corollary
 

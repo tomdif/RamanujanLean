@@ -33,8 +33,9 @@ Trans. AMS 365 (2013) 2169–2206 (people.math.sc.edu/boylan/reprints/partition.
   only if their rank means generator count. `Rank607Structure.lamEquiv` proves
   Λ ≅ (ℤ/607²)²⁴ ⊕ ℤ/607 at m=2, so the free-summand count there is 24, matching BW.
   At m=1 the module is free of rank 24 (`Rank607One.lamEquiv1`), also matching BW.
-  The infinite-series reconstruction bound is now proved in Lean; the numerical
-  arithmetic and its identification with the actual matrix still need kernel certification.
+  The infinite-series reconstruction bound, the numerical arithmetic and its identification
+  with the actual matrix are now kernel-checked (`Rank607Final`, [record](verification/rank607_final.json)).
+  This is a statement about generator count, not a contradiction of Boylan–Webb's free rank.
   (Sec 6.2: d_l > 0 forces a rank deficit, but the converse is NOT asserted. So the rank drop at 607 does not contradict d_607 = 0. The invertible subspace V_inv and the span of the partition orbit are different objects, and their dimensions must be computed separately. There is no internal inconsistency.)
 - No table of b_l(m) for 13<=l<=23 is printed. Lean now proves (2026-11-02, `SmallThreshold`) that b_l(m) <= 2*floor(m/2)+1 for all m and b_l(2)=b_l(3)=3 for l=13,17,19,23, and (`SmallThresholdFive`) b_l(4)=b_l(5)=5; `AtkinExact` (2026-11-02) proves b_l(m)=2*floor(m/2)+1 for all m, from exactness of the Atkin-O'Brien index b=m at every b. So BW's bound 2m-1 is not sharp there for m>=3, consistent with the remark that sharpness holds for computed l>=29.
 
@@ -90,3 +91,20 @@ colored partition functions" (Ramanujan J. 2025, cites BW; text not located), wh
 
 **What is actually new, if confirmed.** BW already give b_ℓ(m) ≤ 2m−1 for every ℓ < 1300 by computation, so the new content is the removal of that condition for all primes,
 together with the uniform unit statement for T_ℓ in weight ℓ−3, level 6.
+
+## Related literature to cite (added 2026-11-16, referee review)
+
+- A. O. L. Atkin and J. N. O'Brien, Trans. AMS 126 (1967): the recurrence at b = m is proved for ℓ = 13 only.
+- A. O. L. Atkin, Proc. LMS (3) 18 (1968), "Multiplicative congruence properties and density problems for p(n)":
+  m = 1 multiplicative congruences for small primes (see Ahlgren–Beckwith–Raum, arXiv 2006.07645).
+- M. Newman (1957), multiplicative partition congruences.
+- T. Koike (1973) and N. Katz (1973): Atkin's ℓ = 13 conjectures.
+- K. Hughes, "Ramanujan congruences for p_{−k}(n) modulo powers of 17", Canad. J. Math. 43 (1991) 506–525.
+  Develops Γ₀(289) machinery for powers of 17, but proves only Ramanujan-type vanishing congruences for
+  k-coloured partitions; for k = 1 (ordinary p(n)) the exponent a(1) in his Table 3 is 0, so it asserts
+  nothing about the Atkin–O'Brien recurrence at 17. Checked against the paper's text 2026-11-16.
+- P. Guerzhoy, Math. Res. Lett. (2006): Atkin's conjecture for j, non-explicit index.
+- Folsom–Kent–Ono, Adv. Math. 229 (2012): recurrence from some starting index for every m. The novelty of
+  17, 19, 23 here is the index b = m and its exactness.
+- Boylan–Webb, Trans. AMS 365 (2013); Belmont–Lee–Musat–Trebat-Leder, Monatsh. Math. (2014), arXiv 1510.01202;
+  Garvan–Shomanov, arXiv 2504.10824 (ℓ = 13); Ahlgren–Boylan, Invent. Math. 153 (2003).

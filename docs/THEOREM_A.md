@@ -50,7 +50,7 @@ proves the upper bound of Folsom–Kent–Ono for ℓ ≥ 13: Λ^odd(b,m) is gen
 odd b ≥ 2m−1 (`rank_Lam_le`, `rEll_le`). The argument is elementary: alternating division by ℓ with X inside the envelope
 (`X_pow_div`), the ℓ-torsion of the module injects into V̄ (`card_socle_le`), and the number of generators of a finite
 abelian ℓ-group is the rank of its ℓ-torsion. `rEll` is defined as the least number of generators, which should also be
-compared with the paper's "rank". This bound is known; only the lower bound r_ℓ(m) = R, which fails at ℓ = 607, stays open.
+compared with the paper's "rank". This bound is known; only the lower bound r_ℓ(m) = R stays open in general. At ℓ = 607 it fails for m = 1 (free of rank 24 < R = 25) and holds for every m ≥ 2 (`Rank607Final.rEll_607`).
 `finrank_Sbar`, `R_eq_half` and `finrank_ker_Xbar` give R = ⌈d/2⌉ and dim ker X̄ = ⌊d/2⌋, where d = dim S̄.
 
 `Recurrence.lean` turns this into congruences with R terms. `krylov_Lam` shows that R consecutive terms span Λ^odd(2m−1,m).

@@ -116,7 +116,7 @@ def main():
                 or name == "RamanujanTau.lean"):
             modules += 1
             code = lean_code(path.read_text())
-            for match in re.finditer(r"\b(sorry|admit|axiom|native_decide)\b", code):
+            for match in re.finditer(r"\b(sorry|sorryAx|admit|axiom|native_decide|ofReduceBool|trustCompiler|implemented_by|extern|unsafe|skipKernelTC)\b", code):
                 line = code.count("\n", 0, match.start()) + 1
                 errors.append(f"{name}:{line}: forbidden proof token {match.group()}")
             for match in re.finditer(r"^\s*import\s+([^\n]+)", code, re.M):

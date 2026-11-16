@@ -32,6 +32,20 @@ Updated 2026-11-12. [Overview](../README.md) · [Documentation guide](README.md)
 
 ## Verification
 
+### Independent kernel replay and referee review (2026-11-15/16)
+
+`leanchecker --fresh` (Lean v4.30.0-rc2), which re-checks a module and its whole dependency
+closure from the `.olean` files with the official kernel, passed on
+`RamanujanTau.OrdQuot.Atkin` (Atkin–O'Brien 13/17/19/23), `FiniteArithmetic.ExactAtkin17`,
+`BLBound.Modules` (`bEll_le`, `dEll_eq_zero`), `ThetaLift.Final` (Theorem A) and
+`BLMT.Main` (BLMT counterexamples; not imported by the root). Replays of
+`FiniteArithmetic.ExactThreshold`, `Rank2At37` and `RankRAt61` were started but not completed.
+A saved per-theorem axiom report for `bEll_127`, `bEll_131`, `bEll_137`, `bEll_139` is still
+pending: the [record](verification/rank2_threshold.json) covers 37–113, and the four later
+certificates are covered only by the full root build. A four-part adversarial referee review
+(frontier results, trust base, classical/analytic results, documentation) found no unsound
+statement; its documentation findings are corrected in this update.
+
 ### Documentation audit (2026-11-12)
 
 The [audit record](verification/documentation_2026_11_12.json) inventories the

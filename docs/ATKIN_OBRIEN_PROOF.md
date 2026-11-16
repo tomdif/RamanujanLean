@@ -796,6 +796,6 @@ Reproduce with `lake env lean scripts/audit/atkin_obrien_closure.lean`.
 * **Numerical cross-check:**
   * m = 1 against p(n) for all four primes;
   * ℓ = 13, m = 2 forces κ ≡ 45 (mod 169), Atkin–O'Brien's K₂.
-* **Not done:** an independent re-check of the `.olean` files with `lean4checker`. It guards against
-  tampered build artifacts. No metaprograms in the repo could cause that, but it is the remaining belt-and-braces
-  step.
+* **Independent kernel replay (2026-11-15):** `leanchecker --fresh RamanujanTau.OrdQuot.Atkin` (Lean v4.30.0-rc2)
+  re-checked the module and its full dependency closure from the `.olean` files and passed; see
+  [STATUS](STATUS.md#verification).
