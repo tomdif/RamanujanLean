@@ -1,0 +1,24 @@
+r=22 ell=41 mod24=17 dimM=4 R=3 dimM-R=1 rankD=3 kerD=1 dimSodd=2 nilQ=1 d=1
+r=22 ell=43 mod24=19 dimM=4 R=3 dimM-R=1 rankD=3 kerD=1 dimSodd=3 nilQ=0 d=0
+r=26 ell=31 mod24=7 dimM=3 R=2 dimM-R=1 rankD=2 kerD=1 dimSodd=1 nilQ=1 d=1
+r=26 ell=37 mod24=13 dimM=4 R=2 dimM-R=2 rankD=2 kerD=2 dimSodd=2 nilQ=0 d=0
+r=26 ell=43 mod24=19 dimM=4 R=3 dimM-R=1 rankD=3 kerD=1 dimSodd=2 nilQ=1 d=1
+r=26 ell=47 mod24=23 dimM=4 R=3 dimM-R=1 rankD=3 kerD=1 dimSodd=2 nilQ=1 d=1
+r=24 ell=53 mod24=5 dimM=5 R=4 dimM-R=1 rankD=4 kerD=1 dimSodd=4 nilQ=0 d=0
+r=24 ell=59 mod24=11 dimM=5 R=4 dimM-R=1 rankD=4 kerD=1 dimSodd=3 nilQ=1 d=1
+r=20 ell=101 mod24=5 dimM=9 R=7 dimM-R=2 rankD=7 kerD=2 dimSodd=7 nilQ=0 d=0
+r=2 ell=19: r_ell(r)=1 dimS_odd=1 d=1
+r=2 ell=23: r_ell(r)=1 dimS_odd=1 d=1
+r=4 ell=17: r_ell(r)=1 dimS_odd=1 d=1
+r=4 ell=23: r_ell(r)=1 dimS_odd=1 d=1
+r=6 ell=19: r_ell(r)=1 dimS_odd=1 d=1
+r=6 ell=23: r_ell(r)=1 dimS_odd=1 d=1
+r=10 ell=19: r_ell(r)=1 dimS_odd=1 d=1
+r=10 ell=23: r_ell(r)=1 dimS_odd=1 d=1
+r=9 ell=29: r_ell(r)=0 dimS_odd=0 d=1
+r=2 ell=7: r_ell(r)=0 dimS_odd=0 d=1
+r=2 ell=11: r_ell(r)=0 dimS_odd=0 d=1
+r=4 ell=11: r_ell(r)=0 dimS_odd=0 d=1
+r=6 ell=11: r_ell(r)=0 dimS_odd=0 d=1
+r=8 ell=13: r_ell(r)=0 dimS_odd=0 d=1
+r=14 ell=19: r_ell(r)=0 dimS_odd=0 d=1

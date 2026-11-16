@@ -1,0 +1,13 @@
+r=18 ell=23 mod24=23 dimM=2 R=1 dimM-R=1 rankD=1 kerD=1 dimSodd=1 nilQ=0 d=0
+r=18 ell=29 mod24=5 dimM=3 R=2 dimM-R=1 rankD=2 kerD=1 dimSodd=2 nilQ=0 d=0
+r=18 ell=31 mod24=7 dimM=3 R=2 dimM-R=1 rankD=2 kerD=1 dimSodd=2 nilQ=0 d=0
+r=18 ell=37 mod24=13 dimM=4 R=3 dimM-R=1 rankD=3 kerD=1 dimSodd=3 nilQ=0 d=0
+r=18 ell=41 mod24=17 dimM=4 R=3 dimM-R=1 rankD=3 kerD=1 dimSodd=3 nilQ=0 d=0
+r=18 ell=43 mod24=19 dimM=4 R=3 dimM-R=1 rankD=3 kerD=1 dimSodd=3 nilQ=0 d=0
+r=18 ell=47 mod24=23 dimM=4 R=3 dimM-R=1 rankD=3 kerD=1 dimSodd=3 nilQ=0 d=0
+r=18 ell=53 mod24=5 dimM=5 R=4 dimM-R=1 rankD=4 kerD=1 dimSodd=4 nilQ=0 d=0
+r=18 ell=59 mod24=11 dimM=5 R=4 dimM-R=1 rankD=4 kerD=1 dimSodd=4 nilQ=0 d=0
+r=18 ell=61 mod24=13 dimM=6 R=5 dimM-R=1 rankD=5 kerD=1 dimSodd=5 nilQ=0 d=0
+r=20 ell=29 mod24=5 dimM=3 R=1 dimM-R=2 rankD=1 kerD=2 dimSodd=1 nilQ=0 d=0
+r=20 ell=31 mod24=7 dimM=3 R=2 dimM-R=1 rankD=2 kerD=1 dimSodd=2 nilQ=0 d=0
+r=20 ell=37 mod24=13 dimM=4 R=3 dimM-R=1 rankD=3 kerD=1 dimSodd=3 nilQ=0 d=0

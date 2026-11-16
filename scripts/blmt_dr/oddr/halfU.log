@@ -1,0 +1,8 @@
+r=9 ell=29 s=21 k'=20 dim=1 rank U_ell^2=0 (basis rank 1, stable=True) -> SINGULAR
+r=9 ell=31 s=15 k'=18 dim=1 rank U_ell^2=1 (basis rank 1, stable=True) -> invertible
+r=5 ell=43 s=23 k'=30 dim=2 rank U_ell^2=2 (basis rank 2, stable=True) -> invertible
+r=1 ell=29 s=5 k'=16 dim=1 rank U_ell^2=1 (basis rank 1, stable=True) -> invertible
+r=9 ell=263 s=15 k'=134 dim=10 rank U_ell^2=9 (basis rank 10, stable=True) -> SINGULAR
+r=23 ell=151 s=17 k'=72 dim=6 rank U_ell^2=5 (basis rank 6, stable=True) -> SINGULAR
+r=23 ell=149 s=19 k'=72 dim=6 rank U_ell^2=6 (basis rank 6, stable=True) -> invertible
+r=23 ell=157 s=11 k'=72 dim=6 rank U_ell^2=6 (basis rank 6, stable=True) -> invertible

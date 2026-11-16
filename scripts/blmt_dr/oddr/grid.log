@@ -1,0 +1,96 @@
+s=1 lam=3 dim0
+s=1 lam=5 dim0
+s=1 lam=7 dim0
+s=1 lam=9 dim0
+s=1 lam=11 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, -1, -1, 1]]]]
+s=1 lam=13 dim0
+s=1 lam=15 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, -1, -1, 1]]]]
+s=1 lam=17 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, -1, -1, 1]]]]
+s=3 lam=2 dim0
+s=3 lam=4 dim0
+s=3 lam=6 dim0
+s=3 lam=8 dim0
+s=3 lam=10 dim=1 eps=-1,-1 matches=[[1, -1, [[2, -1, 0, 1]]]]
+s=3 lam=12 dim0
+s=3 lam=14 dim=1 eps=-1,-1 matches=[[1, -1, [[2, -1, 0, 1]]]]
+s=3 lam=16 dim=1 eps=-1,-1 matches=[[1, -1, [[2, -1, 0, 1]]]]
+s=5 lam=3 dim0
+s=5 lam=5 dim0
+s=5 lam=7 dim0
+s=5 lam=9 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, 1, 1, 1]]]]
+s=5 lam=11 dim0
+s=5 lam=13 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, 1, 1, 1]]]]
+s=5 lam=15 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, 1, 1, 1]]]]
+s=5 lam=17 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, 1, 1, 1]]]]
+s=7 lam=2 dim0
+s=7 lam=4 dim0
+s=7 lam=6 dim0
+s=7 lam=8 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, -1, 1, 1]]]]
+s=7 lam=10 dim0
+s=7 lam=12 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, -1, 1, 1]]]]
+s=7 lam=14 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, -1, 1, 1]]]]
+s=7 lam=16 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, -1, 1, 1]]]]
+s=9 lam=3 dim0
+s=9 lam=5 dim0
+s=9 lam=7 dim=1 eps=-1,-1 matches=[[1, -1, [[2, 1, 0, 1]]]]
+s=9 lam=9 dim0
+s=9 lam=11 dim=1 eps=-1,-1 matches=[[1, -1, [[2, 1, 0, 1]]]]
+s=9 lam=13 dim=1 eps=-1,-1 matches=[[1, -1, [[2, 1, 0, 1]]]]
+s=9 lam=15 dim=1 eps=-1,-1 matches=[[1, -1, [[2, 1, 0, 1]]]]
+s=9 lam=17 dim=1 eps=-1,-1 matches=[[1, -1, [[2, 1, 0, 1]]]]
+s=11 lam=2 dim0
+s=11 lam=4 dim0
+s=11 lam=6 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, 1, -1, 1]]]]
+s=11 lam=8 dim0
+s=11 lam=10 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, 1, -1, 1]]]]
+s=11 lam=12 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, 1, -1, 1]]]]
+s=11 lam=14 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, 1, -1, 1]]]]
+s=11 lam=16 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, 1, -1, 1]]]]
+s=13 lam=3 dim0
+s=13 lam=5 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, 1, -1, 1]]]]
+s=13 lam=7 dim0
+s=13 lam=9 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, 1, -1, 1]]]]
+s=13 lam=11 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, 1, -1, 1]]]]
+s=13 lam=13 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, 1, -1, 1]]]]
+s=13 lam=15 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, 1, -1, 1]]]]
+s=13 lam=17 dim=2 eps=-1,-1 matches=[[-1, -1, [[6, 1, -1, 2]]]]
+s=15 lam=2 dim0
+s=15 lam=4 dim=1 eps=-1,-1 matches=[[1, -1, [[2, 1, 0, 1]]]]
+s=15 lam=6 dim0
+s=15 lam=8 dim=1 eps=-1,-1 matches=[[1, -1, [[2, 1, 0, 1]]]]
+s=15 lam=10 dim=1 eps=-1,-1 matches=[[1, -1, [[2, 1, 0, 1]]]]
+s=15 lam=12 dim=1 eps=-1,-1 matches=[[1, -1, [[2, 1, 0, 1]]]]
+s=15 lam=14 dim=1 eps=-1,-1 matches=[[1, -1, [[2, 1, 0, 1]]]]
+s=15 lam=16 dim=2 eps=-1,-1 matches=[[1, -1, [[2, 1, 0, 2]]]]
+s=17 lam=3 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, -1, 1, 1]]]]
+s=17 lam=5 dim0
+s=17 lam=7 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, -1, 1, 1]]]]
+s=17 lam=9 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, -1, 1, 1]]]]
+s=17 lam=11 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, -1, 1, 1]]]]
+s=17 lam=13 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, -1, 1, 1]]]]
+s=17 lam=15 dim=2 eps=-1,-1 matches=[[-1, -1, [[6, -1, 1, 2]]]]
+s=17 lam=17 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, -1, 1, 1]]]]
+s=19 lam=2 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, 1, 1, 1]]]]
+s=19 lam=4 dim0
+s=19 lam=6 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, 1, 1, 1]]]]
+s=19 lam=8 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, 1, 1, 1]]]]
+s=19 lam=10 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, 1, 1, 1]]]]
+s=19 lam=12 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, 1, 1, 1]]]]
+s=19 lam=14 dim=2 eps=-1,-1 matches=[[-1, -1, [[6, 1, 1, 2]]]]
+s=19 lam=16 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, 1, 1, 1]]]]
+s=21 lam=3 dim0
+s=21 lam=5 dim=1 eps=-1,-1 matches=[[1, -1, [[2, -1, 0, 1]]]]
+s=21 lam=7 dim=1 eps=-1,-1 matches=[[1, -1, [[2, -1, 0, 1]]]]
+s=21 lam=9 dim=1 eps=-1,-1 matches=[[1, -1, [[2, -1, 0, 1]]]]
+s=21 lam=11 dim=1 eps=-1,-1 matches=[[1, -1, [[2, -1, 0, 1]]]]
+s=21 lam=13 dim=2 eps=-1,-1 matches=[[1, -1, [[2, -1, 0, 2]]]]
+s=21 lam=15 dim=1 eps=-1,-1 matches=[[1, -1, [[2, -1, 0, 1]]]]
+s=21 lam=17 dim=2 eps=-1,-1 matches=[[1, -1, [[2, -1, 0, 2]]]]
+s=23 lam=2 dim0
+s=23 lam=4 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, -1, -1, 1]]]]
+s=23 lam=6 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, -1, -1, 1]]]]
+s=23 lam=8 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, -1, -1, 1]]]]
+s=23 lam=10 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, -1, -1, 1]]]]
+s=23 lam=12 dim=2 eps=-1,-1 matches=[[-1, -1, [[6, -1, -1, 2]]]]
+s=23 lam=14 dim=1 eps=-1,-1 matches=[[-1, -1, [[6, -1, -1, 1]]]]
+s=23 lam=16 dim=2 eps=-1,-1 matches=[[-1, -1, [[6, -1, -1, 2]]]]

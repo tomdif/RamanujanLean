@@ -1,0 +1,7 @@
+r=9 weight 14 level 2 target newform 2 field y coeffs [1, -64, -1836, 4096, 3990] nonordinary ell in [15,10000]: [29, 263]
+r=13 weight 18 level 6 target newform 2 field y coeffs [1, -256, 6561, 65536, -72186] nonordinary ell in [19,10000]: []
+r=15 weight 20 level 2 target newform 2 field y coeffs [1, -512, -13092, 262144, 6546750] nonordinary ell in [21,10000]: []
+r=17 weight 22 level 6 target newform 3 field y coeffs [1, 1024, -59049, 1048576, 12954174] nonordinary ell in [23,10000]: [2269, 7853]
+r=19 weight 24 level 6 target newform 3 field y coeffs [1, -2048, -177147, 4194304, 196251270] nonordinary ell in [25,10000]: []
+r=21 weight 26 level 2 target newform 2 field y^2 - y - 26676 coeffs [Mod(1, y^2 - y - 26676), Mod(4096, y^2 - y - 26676), Mod(-9600*y + 194724, y^2 - y - 26676), Mod(16777216, y^2 - y - 26676), Mod(3110400*y + 369421350, y^2 - y - 26676)] nonordinary ell in [27,10000]: [521]
+r=23 weight 28 level 6 target newform 1 field y coeffs [1, 8192, 1594323, 67108864, 1220703150] nonordinary ell in [29,10000]: [151]

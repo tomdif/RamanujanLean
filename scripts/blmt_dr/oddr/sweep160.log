@@ -1,0 +1,5 @@
+r=5: primes 11..160 with U_ell^2 singular on S_r: []
+r=7: primes 13..160 with U_ell^2 singular on S_r: []
+r=9: primes 15..160 with U_ell^2 singular on S_r: [(29, 1)]
+r=11: primes 17..160 with U_ell^2 singular on S_r: []
+r=13: primes 19..160 with U_ell^2 singular on S_r: []

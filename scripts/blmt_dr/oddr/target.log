@@ -1,0 +1,137 @@
+==== r=1  weight 6 level 6  u2=4  u3=9
+   block dim 1: charpoly U2 x - 40  gcd(P2(u2),P3(u3)) = [2, 1; 3, 2]
+   block dim 2: charpoly U2 x^2 + 6*x + 320  gcd(P2(u2),P3(u3)) = [2, 3; 3, 2]
+  space cusp dim 3 : exceptional primes (block gcd) = [2, 3]
+  space full dim 7 : exceptional primes (block gcd) = [2, 3]
+  newform 1 deg 1 (w2,w3)=(-1,1) a2=4 a3=-9
+  target-class newforms: 0
+==== r=3  weight 8 level 2  u2=8
+   block dim 1: charpoly U2 x + 80  gcd(P2(u2),P3(u3)) = Mat([2, 4])
+  space cusp dim 1 : exceptional primes (block gcd) = [2]
+  space full dim 3 : exceptional primes (block gcd) = [2, 3, 5, 7]
+  newform 1 deg 1 (w2,w3)=(1,0) a2=-8 a3=12
+  target-class newforms: 0
+==== r=5  weight 10 level 6  u2=-16  u3=-81
+   block dim 1: charpoly U2 x + 160  gcd(P2(u2),P3(u3)) = [2, 1; 3, 4]
+   block dim 2: charpoly U2 x^2 - 18*x + 5120  gcd(P2(u2),P3(u3)) = [2, 2; 3, 1]
+   block dim 2: charpoly U2 x^2 - 32*x + 2560  gcd(P2(u2),P3(u3)) = Mat([2, 3])
+   block dim 2: charpoly U2 x^2 + 36*x + 5120  gcd(P2(u2),P3(u3)) = [2, 6; 3, 1]
+  space cusp dim 7 : exceptional primes (block gcd) = [2, 3]
+  space full dim 11 : exceptional primes (block gcd) = [2, 3]
+  newform 1 deg 1 (w2,w3)=(1,-1) a2=-16 a3=81
+  target-class newforms: 0
+==== r=7  weight 12 level 6  u2=32  u3=-243
+   block dim 1: charpoly U2 x - 320  gcd(P2(u2),P3(u3)) = [2, 1; 3, 5]
+   block dim 1: charpoly U2 x + 320  gcd(P2(u2),P3(u3)) = Mat([2, 1])
+   block dim 1: charpoly U2 x + 320  gcd(P2(u2),P3(u3)) = Mat([2, 6])
+   block dim 2: charpoly U2 x^2 - 78*x + 20480  gcd(P2(u2),P3(u3)) = [2, 6; 3, 2]
+   block dim 4: charpoly U2 x^4 + 48*x^3 + 4672*x^2 + 98304*x + 41943040  gcd(P2(u2),P3(u3)) = [2, 6; 3, 2]
+  space cusp dim 9 : exceptional primes (block gcd) = [2, 3]
+  space full dim 13 : exceptional primes (block gcd) = [2, 3]
+  newform 1 deg 1 (w2,w3)=(-1,-1) a2=32 a3=243
+  newform 2 deg 1 (w2,w3)=(1,-1) a2=-32 a3=243
+  newform 3 deg 1 (w2,w3)=(1,1) a2=-32 a3=-243
+  target-class newforms: 0
+==== r=9  weight 14 level 2  u2=-64
+   block dim 1: charpoly U2 x - 640  gcd(P2(u2),P3(u3)) = Mat([2, 7])
+   block dim 1: charpoly U2 x + 640  gcd(P2(u2),P3(u3)) = Mat([0, 1])
+  space cusp dim 2 : exceptional primes (block gcd) = [0]
+  space full dim 4 : exceptional primes (block gcd) = [0]
+  newform 1 deg 1 (w2,w3)=(-1,0) a2=64 a3=1236
+  newform 2 deg 1 (w2,w3)=(1,0) a2=-64 a3=-1836   <== TARGET CLASS
+  target-class newforms: 1
+==== r=11  weight 16 level 6  u2=-128  u3=2187
+   block dim 1: charpoly U2 x - 1280  gcd(P2(u2),P3(u3)) = Mat([2, 8])
+   block dim 1: charpoly U2 x - 1280  gcd(P2(u2),P3(u3)) = Mat([2, 1])
+   block dim 1: charpoly U2 x + 1280  gcd(P2(u2),P3(u3)) = [2, 1; 3, 7]
+   block dim 2: charpoly U2 x^2 + 256*x + 163840  gcd(P2(u2),P3(u3)) = [2, 6; 3, 8; 13, 1]
+   block dim 2: charpoly U2 x^2 + 72*x + 327680  gcd(P2(u2),P3(u3)) = [2, 10; 3, 1; 13, 1]
+   block dim 2: charpoly U2 x^2 + 234*x + 327680  gcd(P2(u2),P3(u3)) = [2, 2; 3, 1]
+   block dim 4: charpoly U2 x^4 - 432*x^3 + 112192*x^2 - 14155776*x + 10737418240  gcd(P2(u2),P3(u3)) = [2, 12; 3, 2]
+  space cusp dim 13 : exceptional primes (block gcd) = [2, 3, 13]
+  space full dim 17 : exceptional primes (block gcd) = [2, 3, 13]
+  newform 1 deg 1 (w2,w3)=(1,1) a2=-128 a3=-2187
+  newform 2 deg 1 (w2,w3)=(-1,-1) a2=128 a3=2187
+  newform 3 deg 1 (w2,w3)=(-1,1) a2=128 a3=-2187
+  target-class newforms: 0
+==== r=13  weight 18 level 6  u2=-256  u3=6561
+   block dim 1: charpoly U2 x + 2560  gcd(P2(u2),P3(u3)) = Mat([0, 1])
+   block dim 1: charpoly U2 x - 2560  gcd(P2(u2),P3(u3)) = Mat([2, 1])
+   block dim 1: charpoly U2 x + 2560  gcd(P2(u2),P3(u3)) = [2, 1; 3, 8]
+   block dim 2: charpoly U2 x^2 - 512*x + 655360  gcd(P2(u2),P3(u3)) = Mat([2, 6])
+   block dim 2: charpoly U2 x^2 - 204*x + 1310720  gcd(P2(u2),P3(u3)) = [2, 2; 3, 5]
+   block dim 4: charpoly U2 x^4 - 594*x^3 + 219232*x^2 - 77856768*x + 171798691840  gcd(P2(u2),P3(u3)) = [2, 21; 3, 6; 43, 1]
+   block dim 4: charpoly U2 x^4 + 1056*x^3 + 540928*x^2 + 138412032*x + 171798691840  gcd(P2(u2),P3(u3)) = [2, 12; 3, 2]
+  space cusp dim 15 : exceptional primes (block gcd) = [0]
+  space full dim 19 : exceptional primes (block gcd) = [0]
+  newform 1 deg 1 (w2,w3)=(-1,1) a2=256 a3=-6561
+  newform 2 deg 1 (w2,w3)=(1,-1) a2=-256 a3=6561   <== TARGET CLASS
+  newform 3 deg 1 (w2,w3)=(1,1) a2=-256 a3=-6561
+  target-class newforms: 1
+==== r=15  weight 20 level 2  u2=-512
+   block dim 1: charpoly U2 x - 5120  gcd(P2(u2),P3(u3)) = Mat([2, 10])
+   block dim 1: charpoly U2 x + 5120  gcd(P2(u2),P3(u3)) = Mat([0, 1])
+   block dim 2: charpoly U2 x^2 - 456*x + 5242880  gcd(P2(u2),P3(u3)) = [2, 12; 3, 1; 83, 1]
+  space cusp dim 4 : exceptional primes (block gcd) = [0]
+  space full dim 6 : exceptional primes (block gcd) = [0]
+  newform 1 deg 1 (w2,w3)=(-1,0) a2=512 a3=-53028
+  newform 2 deg 1 (w2,w3)=(1,0) a2=-512 a3=-13092   <== TARGET CLASS
+  target-class newforms: 1
+==== r=17  weight 22 level 6  u2=1024  u3=-59049
+   block dim 1: charpoly U2 x - 10240  gcd(P2(u2),P3(u3)) = [2, 1; 3, 10]
+   block dim 1: charpoly U2 x + 10240  gcd(P2(u2),P3(u3)) = Mat([2, 1])
+   block dim 1: charpoly U2 x - 10240  gcd(P2(u2),P3(u3)) = Mat([0, 1])
+   block dim 2: charpoly U2 x^2 + 2048*x + 10485760  gcd(P2(u2),P3(u3)) = Mat([2, 3])
+   block dim 2: charpoly U2 x^2 - 2048*x + 10485760  gcd(P2(u2),P3(u3)) = [2, 3; 3, 11; 7, 1; 1759, 1]
+   block dim 2: charpoly U2 x^2 - 1728*x + 20971520  gcd(P2(u2),P3(u3)) = [2, 16; 3, 1; 7, 1]
+   block dim 2: charpoly U2 x^2 + 2844*x + 20971520  gcd(P2(u2),P3(u3)) = [2, 12; 3, 1; 17, 1; 29, 1]
+   block dim 4: charpoly U2 x^4 - 666*x^3 + 1729312*x^2 - 1396703232*x + 43980465111040  gcd(P2(u2),P3(u3)) = [2, 4; 3, 2]
+   block dim 4: charpoly U2 x^4 + 576*x^3 + 4277248*x^2 + 1207959552*x + 43980465111040  gcd(P2(u2),P3(u3)) = [2, 6; 3, 2; 7, 2]
+  space cusp dim 19 : exceptional primes (block gcd) = [0]
+  space full dim 23 : exceptional primes (block gcd) = [0]
+  newform 1 deg 1 (w2,w3)=(1,-1) a2=-1024 a3=59049
+  newform 2 deg 1 (w2,w3)=(-1,-1) a2=1024 a3=59049
+  newform 3 deg 1 (w2,w3)=(-1,1) a2=1024 a3=-59049   <== TARGET CLASS
+  target-class newforms: 1
+==== r=19  weight 24 level 6  u2=-2048  u3=-177147
+   block dim 2: charpoly U2 x^2 - 4096*x + 41943040  gcd(P2(u2),P3(u3)) = Mat([2, 2])
+   block dim 1: charpoly U2 x + 20480  gcd(P2(u2),P3(u3)) = [2, 1; 3, 11]
+   block dim 1: charpoly U2 x - 20480  gcd(P2(u2),P3(u3)) = Mat([2, 12])
+   block dim 1: charpoly U2 x + 20480  gcd(P2(u2),P3(u3)) = Mat([0, 1])
+   block dim 2: charpoly U2 x^2 - 1128*x + 83886080  gcd(P2(u2),P3(u3)) = [2, 2; 3, 2]
+   block dim 2: charpoly U2 x^2 + 4096*x + 41943040  gcd(P2(u2),P3(u3)) = [2, 3; 3, 13; 5, 1; 563, 1]
+   block dim 4: charpoly U2 x^4 + 1242*x^3 + 12389248*x^2 + 10418651136*x + 703687441776640  gcd(P2(u2),P3(u3)) = [2, 29; 3, 3; 5, 1; 1489, 1]
+   block dim 8: charpoly U2 x^8 - 2160*x^7 - 6216640*x^6 - 10145710080*x^5 + 173933753008128*x^4 - 85108384742768640*x^3 - 437457149804633128960*x^2 - 1275038950374804207697920*x + 49517601571415210995964968960  gcd(P2(u2),P3(u3)) = [2, 12; 3, 6; 5, 2]
+  space cusp dim 21 : exceptional primes (block gcd) = [0]
+  space full dim 25 : exceptional primes (block gcd) = [0]
+  newform 1 deg 1 (w2,w3)=(-1,1) a2=2048 a3=-177147
+  newform 2 deg 1 (w2,w3)=(1,-1) a2=-2048 a3=177147
+  newform 3 deg 1 (w2,w3)=(1,1) a2=-2048 a3=-177147   <== TARGET CLASS
+  newform 4 deg 2 (w2,w3)=(-1,-1) a2=Mod(2048, y^2 - y - 324160122) a3=Mod(177147, y^2 - y - 324160122)
+  target-class newforms: 1
+==== r=21  weight 26 level 2  u2=4096
+   block dim 2: charpoly U2 x^2 - 8192*x + 167772160  gcd(P2(u2),P3(u3)) = Mat([0, 1])
+   block dim 1: charpoly U2 x + 40960  gcd(P2(u2),P3(u3)) = Mat([2, 13])
+   block dim 2: charpoly U2 x^2 + 48*x + 335544320  gcd(P2(u2),P3(u3)) = [2, 16; 3, 1; 257, 1]
+  space cusp dim 5 : exceptional primes (block gcd) = [0]
+  space full dim 7 : exceptional primes (block gcd) = [0]
+  newform 1 deg 1 (w2,w3)=(1,0) a2=-4096 a3=97956
+  newform 2 deg 2 (w2,w3)=(-1,0) a2=Mod(4096, y^2 - y - 26676) a3=Mod(-9600*y + 194724, y^2 - y - 26676)   <== TARGET CLASS
+  target-class newforms: 1
+==== r=23  weight 28 level 6  u2=8192  u3=1594323
+   block dim 1: charpoly U2 x - 81920  gcd(P2(u2),P3(u3)) = Mat([0, 1])
+   block dim 1: charpoly U2 x + 81920  gcd(P2(u2),P3(u3)) = Mat([2, 14])
+   block dim 1: charpoly U2 x - 81920  gcd(P2(u2),P3(u3)) = [2, 1; 3, 13]
+   block dim 2: charpoly U2 x^2 + 16384*x + 671088640  gcd(P2(u2),P3(u3)) = Mat([2, 2])
+   block dim 2: charpoly U2 x^2 + 16384*x + 671088640  gcd(P2(u2),P3(u3)) = Mat([2, 4])
+   block dim 2: charpoly U2 x^2 - 16384*x + 671088640  gcd(P2(u2),P3(u3)) = [2, 4; 3, 17; 5, 1; 7, 1; 163, 1]
+   block dim 4: charpoly U2 x^4 - 3168*x^3 + 136803328*x^2 - 425201762304*x + 180143985094819840  gcd(P2(u2),P3(u3)) = [2, 36; 3, 2; 5, 1; 7, 1; 1223, 1]
+   block dim 4: charpoly U2 x^4 - 21582*x^3 + 265807168*x^2 - 2896687005696*x + 180143985094819840  gcd(P2(u2),P3(u3)) = [2, 4; 3, 2]
+   block dim 8: charpoly U2 x^8 + 16560*x^7 + 214928960*x^6 + 3434593812480*x^5 + 59788387594272768*x^4 + 460983378113923645440*x^3 + 3871815936668512959856640*x^2 + 40039623145636518266268549120*x + 3245185536584267267831560205762560  gcd(P2(u2),P3(u3)) = [2, 16; 3, 4; 5, 2; 7, 2; 13, 2]
+  space cusp dim 25 : exceptional primes (block gcd) = [0]
+  space full dim 29 : exceptional primes (block gcd) = [0]
+  newform 1 deg 1 (w2,w3)=(-1,-1) a2=8192 a3=1594323   <== TARGET CLASS
+  newform 2 deg 1 (w2,w3)=(-1,1) a2=8192 a3=-1594323
+  newform 3 deg 1 (w2,w3)=(1,-1) a2=-8192 a3=1594323
+  newform 4 deg 2 (w2,w3)=(1,1) a2=Mod(-8192, y^2 - y - 3386644380) a3=Mod(-1594323, y^2 - y - 3386644380)
+  target-class newforms: 1
