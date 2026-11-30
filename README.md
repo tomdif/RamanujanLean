@@ -75,9 +75,16 @@ for dated full-build records.
 
 ## What remains
 
-- **Deligne’s bound:** the best unconditional bound here is Weil’s exponent
-  `23/4`. The companion [RamanujanWeil](https://github.com/tomdif/RamanujanWeil)
-  develops routes to Deligne’s `11/2`, still conditional on named geometric inputs.
+- **Deligne’s bound:** the best bound proved inside this repository is Weil’s
+  exponent `23/4`. [AxiomMath/RamanujanPetersson](https://github.com/AxiomMath/RamanujanPetersson)
+  (2026-11-29) proves the general Ramanujan–Petersson theorem in Lean with standard
+  axioms, on a newer toolchain that cannot be imported here.
+  [`AxiomRPBridge`](RamanujanTau/AxiomRPBridge.lean) proves
+  `deligneBound_of_axiomRP : AxiomRPStatement → DeligneBound`, where
+  `AxiomRPStatement` is their theorem statement copied from their Mathlib-only
+  challenge file. This discharges every `[DeligneBound]` result here, conditional
+  only on that statement. The companion [RamanujanWeil](https://github.com/tomdif/RamanujanWeil)
+  develops an independent geometric route, still conditional on named inputs.
 - **Uniform Boylan–Webb sharpness:** the all-prime lower bound needs the seed
   nonvanishing argument and its arithmetic identification. [Current boundary](docs/BW_SHARPNESS_ALL_PRIMES.md).
 - **Further classifications:** arbitrary four-factor products, composite-modulus
