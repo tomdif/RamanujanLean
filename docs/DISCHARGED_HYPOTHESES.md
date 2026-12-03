@@ -58,7 +58,7 @@ Evidence levels: (1) Lean, axiom-clean; (2) Lean, conditional on named hypothese
 
 | Hypothesis | Used in | Status / reason |
 |---|---|---|
-| `DeligneBound` (Deligne.lean) | `HafnerFinal.tauL_positive_proportion_deligne` and its arithmetic inputs | Deligne’s theorem is not proved unconditionally here. The companion RamanujanWeil retains geometric inputs; see [HAFNER_PROPORTION](HAFNER_PROPORTION.md). |
+| `DeligneBound` (Deligne.lean) | `HafnerFinal.tauL_positive_proportion_deligne` and its arithmetic inputs | Not proved inside this repository (toolchain). Proved unconditionally in the companion RamanujanWeil (`TFinal.deligneBound`, 2026-12-01), where `HafnerFinal.tauL_positive_proportion_uncond` restates Hafner's theorem without the hypothesis (2026-12-03); see [HAFNER_PROPORTION](HAFNER_PROPORTION.md). |
 | `LehmerConjecture` | LehmerReduction (iff with prime powers) | open problem. Proved here for `1 ≤ n < 214,928,639,999`; see [LEHMER_SMALL_N](LEHMER_SMALL_N.md) |
 | `AndrewsDragonette.HKS n θ C` with θ < 1/2 | `adPartial_converges_of_HKS` | needs Kloosterman-type cancellation in the modulus aspect. Only `HKS_trivial` (θ = 1) is proved, which is too weak for convergence (needs θ < 1/2) |
 | `GORZXiD3.DLHyp` | `hot_gamma`, `jensen3_gamma` | Dimitrov–Lucas-type Lipschitz bound for `Ξ`'s Taylor data. Only `dlHyp_of_mono` reduces it to monotonicity of the Turán defect. Numerics (4) for n ≤ 3000 |
