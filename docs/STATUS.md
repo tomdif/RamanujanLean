@@ -1,12 +1,12 @@
 # Current status
 
-Updated 2026-11-12. [Overview](../README.md) · [Documentation guide](README.md)
+Updated 2026-12-03. [Overview](../README.md) · [Documentation guide](README.md)
 
 ## Formal developments
 
 | Track | Current boundary | Source or guide |
 |---|---|---|
-| τ function | The Euler-product bridge, multiplicativity, Hecke recurrence, and mod-691 congruence are proved. Weil's bound τ(n) = O(n^{23/4+ε}) is proved unconditionally (`StepanovAS.tau_isBigO_23_4_unconditional`), superseding the earlier Kloosterman 47/8 (`TauBound.tau_isBigO_47_8_unconditional`) and Salié 35/6 (`Stepanov.tau_isBigO_35_6_unconditional`) exponents. Deligne's bound (11/2) remains conditional in the companion RamanujanWeil; Lehmer's conjecture is open (τ(n) ≠ 0 is proved for 1 ≤ n < 214,928,639,999 (Lehmer 1947), `LehmerSmall.lehmer_below_214928639999`). | [τ questions](../OPEN_QUESTIONS.md) |
+| τ function | The Euler-product bridge, multiplicativity, Hecke recurrence, and mod-691 congruence are proved. Weil's bound τ(n) = O(n^{23/4+ε}) is proved unconditionally (`StepanovAS.tau_isBigO_23_4_unconditional`), superseding the earlier Kloosterman 47/8 (`TauBound.tau_isBigO_47_8_unconditional`) and Salié 35/6 (`Stepanov.tau_isBigO_35_6_unconditional`) exponents. Deligne's bound (11/2) is proved unconditionally in the companion RamanujanWeil (2026-12-01), where the headline `[DeligneBound]` results of this repository are also restated without the hypothesis (2026-12-03); Lehmer's conjecture is open (τ(n) ≠ 0 is proved for 1 ≤ n < 214,928,639,999 (Lehmer 1947), `LehmerSmall.lehmer_below_214928639999`). | [τ questions](../OPEN_QUESTIONS.md) |
 | Classical q-series and partitions | The triple product, pentagonal and cube identities, partition congruences, and rank/crank results have formal proofs. | [Catalog](RESULTS.md) |
 | Nested radicals | The classical radicals equal 3 and 4. A three-parameter affine family converges to x+d; the sharper classical error is at most 3 log(N+3)/2^N, with a certified error below 10⁻¹⁰ at depth 40. | [Proof and scope](RESULTS.md#ramanujans-nested-radical) |
 | Mock theta conjectures | All ten fifth-order Lost Notebook identities are proved, including the stated rank interpretation of χ₀. | [Method](../MOCK_THETA_METHOD.md) |
@@ -415,7 +415,7 @@ with the build and audit commands in the [overview](../README.md#build-and-verif
 | Fifth-order mock theta functions | **All ten Lost Notebook identities unconditional** (`MockTheta5All/All.lean`, `mock_theta_{f0,f1,F0,F1,phi0,phi1,psi0,psi1,chi0,chi1}`) | — |
 | Septic theta identities | `septic_entry_1_1_i`; `page206_unconditional` (Rebák's Thm 4.1, corrected 7^{−3/4}); `SonProof.septicSonCore` (Entry 1.1(iii) + sextic relation) and a second p. 206 proof `page206_via_son` | — |
 | Forty identities | **40/40, complete** (audit `scripts/audit/forty11.lean`, 383 declarations). 3.15(i,ii), 3.31, 3.32 without modular forms; 3.26/3.27(i) without Schröter's degree-11 equation; degree-23/47 modular equations (`M23`, `M47`) proved as theta identities | — |
-| Deligne's bound | Developed in the companion repo [RamanujanWeil](https://github.com/tomdif/RamanujanWeil): proved from the Weil conjectures (AxiomMath/Weil) modulo named Deuring/Tate hypotheses (see its README) | `PicClassBridgeAll`, `LevelSectionDescent`, `ThetaJacobianModel`, and `Genus2FrobDescent` in the sibling repository; the older radicial-dual and class-lattice gaps are discharged |
+| Deligne's bound | Proved unconditionally in the companion [RamanujanWeil](https://github.com/tomdif/RamanujanWeil) (`RamanujanWeil.Arith.TFinal.deligneBound`, standard axioms, 2026-12-01; it rests on AxiomMath/Stacks and AxiomMath/Weil as proved foundations). Its headline `[DeligneBound]` results (Hafner's theorem for Δ, the prime number theorem for τ, sign changes of τ(p), the 35/6 partial-sum bound, Voronoi, and Selberg's coefficient bounds) are restated there without the hypothesis (`RamanujanWeil/TauPort/DeligneConsequences.lean`, 2026-12-03), since this repository's Lean toolchain cannot import RamanujanWeil. |
 
 ## Results of 2026-11-03
 

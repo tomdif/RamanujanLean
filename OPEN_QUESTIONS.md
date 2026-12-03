@@ -61,9 +61,7 @@ Consequences (`TauModular`):
   `StepanovAS.weilPrimeBound`). See [TAU_SUBHECKE_BOUND](docs/TAU_SUBHECKE_BOUND.md),
   [STEPANOV](docs/STEPANOV.md), [STEPANOV_ARTIN_SCHREIER](docs/STEPANOV_ARTIN_SCHREIER.md). (Rankin's 1939 `29/5`
   lies between 35/6 and 23/4 and is not formalized.)
-- `DeligneBound` states Deligne's bound (`|τ(p)| ≤ 2p^{11/2}`) as a named hypothesis; an unconditional proof is not complete. The companion
-  [RamanujanWeil](https://github.com/tomdif/RamanujanWeil) applies formalized Weil results,
-  with geometric realization or Deuring/Tate inputs still explicit.
+- `DeligneBound` states Deligne's bound (`|τ(p)| ≤ 2p^{11/2}`) as a named hypothesis here. It is proved unconditionally in the companion [RamanujanWeil](https://github.com/tomdif/RamanujanWeil) (`RamanujanWeil.Arith.TFinal.deligneBound`, standard axioms, 2026-12-01; it rests on AxiomMath/Stacks and AxiomMath/Weil as proved foundations). Its headline `[DeligneBound]` results (Hafner's theorem for Δ, the prime number theorem for τ, sign changes of τ(p), the 35/6 partial-sum bound, Voronoi, and Selberg's coefficient bounds) are restated there without the hypothesis (`RamanujanWeil/TauPort/DeligneConsequences.lean`, 2026-12-03), since this repository's Lean toolchain cannot import RamanujanWeil.
 - `LehmerConjecture` (`τ(n) ≠ 0`) is a famous open problem. The finite range `τ(n) ≠ 0` for `1 ≤ n < 214,928,639,999`
   (Lehmer 1947) is proved (`LehmerSmall.lehmer_below_214928639999`; see [LEHMER_SMALL_N](docs/LEHMER_SMALL_N.md)).
 
@@ -80,6 +78,7 @@ Deligne and Lehmer are documented as hypotheses, not defects.
 | multiplicativity | **proved** | — (`tau_mul_coprime`, via constructed `T_p`) |
 | Euler product of `L(Δ,s)` | **proved** (`Re s > 13/2`) | — (`HeckeZeros.tauL_eulerProduct`, via Rankin's absolute convergence `HeckeConvex.LSeriesSummable_tau_of_gt_13_2`; earlier `LSeries_tau_eulerProduct` for `Re s > 7`) |
 | sub-Hecke bound | **proved**, `O(n^{23/4+ε})` (Weil) | — (`StepanovAS.tau_isBigO_23_4_unconditional`) |
-| Deligne / Lehmer | open here | the remaining geometric inputs in RamanujanWeil / Lehmer’s conjecture (finite range proved for `1 ≤ n < 214,928,639,999`) |
+| Deligne | **proved in RamanujanWeil** (2026-12-01) | not importable here (toolchain); consequences restated there unconditionally |
+| Lehmer | open | Lehmer’s conjecture (finite range proved for `1 ≤ n < 214,928,639,999`) |
 
-The core algebraic questions listed here are proved. Deligne's bound remains conditional in this development, and Lehmer's conjecture remains open beyond the proved finite range. This list does not exhaust the repository's analytic research questions.
+The core algebraic questions listed here are proved. Deligne's bound is a hypothesis in this development but is proved in RamanujanWeil, and Lehmer's conjecture remains open beyond the proved finite range. This list does not exhaust the repository's analytic research questions.

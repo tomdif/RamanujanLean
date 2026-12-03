@@ -1,5 +1,7 @@
 # Detailed theorem catalog
 
+> **2026-12-03:** results marked *Conditional* on `[DeligneBound]` below are proved unconditionally for their headline statements in the companion [RamanujanWeil](https://github.com/tomdif/RamanujanWeil) (`RamanujanWeil/TauPort/DeligneConsequences.lean`), where Deligne's bound itself is proved (`RamanujanWeil.Arith.TFinal.deligneBound`). They remain conditional inside this repository, which cannot import RamanujanWeil's toolchain.
+
 [Overview](../README.md) · [Current status](STATUS.md) · [Finite arithmetic certificates](FINITE_ARITHMETIC.md)
 
 Module paths in this catalog are relative to `RamanujanTau/` unless stated otherwise.

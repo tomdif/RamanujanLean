@@ -75,16 +75,7 @@ for dated full-build records.
 
 ## What remains
 
-- **Deligne’s bound:** the best bound proved inside this repository is Weil’s
-  exponent `23/4`. [AxiomMath/RamanujanPetersson](https://github.com/AxiomMath/RamanujanPetersson)
-  (2026-11-29) proves the general Ramanujan–Petersson theorem in Lean with standard
-  axioms, on a newer toolchain that cannot be imported here.
-  [`AxiomRPBridge`](RamanujanTau/AxiomRPBridge.lean) proves
-  `deligneBound_of_axiomRP : AxiomRPStatement → DeligneBound`, where
-  `AxiomRPStatement` is their theorem statement copied from their Mathlib-only
-  challenge file. This discharges every `[DeligneBound]` result here, conditional
-  only on that statement. The companion [RamanujanWeil](https://github.com/tomdif/RamanujanWeil)
-  develops an independent geometric route, still conditional on named inputs.
+- **Deligne’s bound:** proved unconditionally in the companion [RamanujanWeil](https://github.com/tomdif/RamanujanWeil) (`RamanujanWeil.Arith.TFinal.deligneBound`, standard axioms, 2026-12-01; it rests on AxiomMath/Stacks and AxiomMath/Weil as proved foundations). Its headline `[DeligneBound]` results (Hafner's theorem for Δ, the prime number theorem for τ, sign changes of τ(p), the 35/6 partial-sum bound, Voronoi, and Selberg's coefficient bounds) are restated there without the hypothesis (`RamanujanWeil/TauPort/DeligneConsequences.lean`, 2026-12-03), since this repository's Lean toolchain cannot import RamanujanWeil. The best bound proved inside this repository itself is still Weil's exponent `23/4`; [`AxiomRPBridge`](RamanujanTau/AxiomRPBridge.lean) also derives `DeligneBound` from AxiomMath/RamanujanPetersson's statement.
 - **Uniform Boylan–Webb sharpness:** the all-prime lower bound needs the seed
   nonvanishing argument and its arithmetic identification. [Current boundary](docs/BW_SHARPNESS_ALL_PRIMES.md).
 - **Further classifications:** arbitrary four-factor products, composite-modulus
@@ -102,8 +93,8 @@ status summaries identify results that supersede earlier gaps.
 
 ## Related repositories
 
-- [RamanujanWeil](https://github.com/tomdif/RamanujanWeil): Weil RH and the
-  remaining geometric steps toward Deligne’s τ bound, on a newer Lean toolchain.
+- [RamanujanWeil](https://github.com/tomdif/RamanujanWeil): the unconditional proof of Deligne’s
+  τ bound and of the `[DeligneBound]` consequences proved here, on a newer Lean toolchain.
 - [RamanujanPartitions](https://github.com/tomdif/RamanujanPartitions): the
   earlier, small computational companion. Its all-index congruences remain
   hypotheses; this repository contains the general proofs for actual counts.
