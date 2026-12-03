@@ -1,0 +1,638 @@
+% Atkin--O'Brien congruences at 17, 19, 23, exact thresholds, and d_ell = 0 for every ell >= 13.
+% Build:  pdflatex atkin_obrien && bibtex atkin_obrien && pdflatex atkin_obrien && pdflatex atkin_obrien
+%
+% AUTHOR CHECKLIST before submission (not part of the paper):
+%  1. Confirm the AI-assistance disclosure (Section "Disclosure") names the systems actually used.
+%  2. Check the two flagged bibliography entries (AAD2023 title/journal; Guerzhoy2006 metadata).
+%  3. Pin the repository commit in Section 8 and re-run the audit scripts listed there.
+%  4. Have a specialist compare the Lean definitions of Lambda^odd, b_ell(m), d_ell with Boylan--Webb (Section 2.3).
+%  5. Decide on the target journal and its formatting.
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{alltt}
+\usepackage{xcolor}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=green!40!black,urlcolor=blue!50!black]{hyperref}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Zl}{\mathbb{Z}_\ell}
+\newcommand{\Ql}{\mathbb{Q}_\ell}
+\newcommand{\Fl}{\mathbb{F}_\ell}
+\newcommand{\Cl}{\mathbb{C}_\ell}
+\newcommand{\SL}{\mathrm{SL}_2(\Z)}
+\newcommand{\Sb}{\overline{S}}
+\newcommand{\Mb}{\overline{M}}
+\newcommand{\Ub}{\overline{U}}
+\newcommand{\Db}{\overline{D}}
+\newcommand{\Xb}{\overline{X}}
+\newcommand{\Lb}{\overline{L}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\fm}{\mathfrak{m}}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\rank}{rank}
+\newcommand{\w}{w}
+\newcommand{\lean}[1]{\texttt{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\begin{document}
+
+\title[Atkin--O'Brien congruences and the vanishing of $d_\ell$]{Atkin--O'Brien congruences for $\ell=17,19,23$, exact stabilization thresholds, and the vanishing of the Boylan--Webb invariant, with a complete formal proof}
+
+\author{Thomas DiFiore}
+
+\date{\today}
+
+\begin{abstract}
+Let $p(n)$ be the partition function. Atkin and O'Brien proved that for every $m\ge1$ there is a constant $K$ with
+$p\big((13^{m+2}n+1)/24\big)\equiv K\,p\big((13^mn+1)/24\big)\pmod{13^m}$. We prove the analogous congruences for
+$\ell=17$, $19$ and $23$, with a single $\ell$-adic constant valid for every $m$, and we show that the exponent $m$ is
+exact: no constant gives the congruence modulo $\ell^{m+1}$. Consequently the Boylan--Webb stabilization index is
+$b_\ell(m)=2\lfloor m/2\rfloor+1$ for $\ell\in\{13,17,19,23\}$. For every prime $\ell\ge13$ we prove that
+$U_{\ell^2}$ is injective modulo $\ell$ on the relevant space of half-integral weight cusp forms. This gives the
+vanishing of the Boylan--Webb invariant $d_\ell$, the bound $b_\ell(m)\le 2m-1$, and an $R_\ell$-term partition
+recurrence modulo $\ell^m$ starting at $2m-1$, for all primes $\ell\ge 13$. These were previously known by computation
+for $\ell<1300$. Finally we prove $b_\ell(m)=2m-1$ for every $m$ at every prime $29\le\ell\le139$. All of these
+results are formalized in the Lean~4 proof assistant with the Mathlib library, and their proofs depend only on Lean's
+three standard axioms.
+\end{abstract}
+
+\maketitle
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+% =====================================================================
+
+\subsection{Background}
+Ramanujan~\cite{Ramanujan1919} found the congruences $p(5n+4)\equiv0\pmod5$, $p(7n+5)\equiv0\pmod7$ and
+$p(11n+6)\equiv0\pmod{11}$ and conjectured their extensions to prime powers. Watson~\cite{Watson1938} proved the
+conjecture for powers of $5$ and a corrected form for powers of $7$; Atkin~\cite{Atkin1967} proved it for powers of $11$.
+For $\ell\ge13$ no congruence $p(\ell n+\beta)\equiv0\pmod\ell$ exists (Ahlgren--Boylan~\cite{AhlgrenBoylan2003}), and the
+$\ell$-adic behaviour of $p(n)$ takes a different form. Atkin and O'Brien~\cite{AtkinOBrien1967} proved that for each
+$a\ge1$ there is $K_a$ with
+\begin{equation}\label{eq:AO13}
+  p\!\left(\frac{13^{a+2}n+1}{24}\right)\equiv K_a\,p\!\left(\frac{13^{a}n+1}{24}\right)\pmod{13^{a}},
+\end{equation}
+see also Garvan--Shomanov~\cite{GarvanShomanov2025}, who give a short proof and settle Atkin and O'Brien's Hecke-type
+conjecture modulo powers of $13$.
+
+Folsom, Kent and Ono~\cite{FKO2012} showed that for every prime $\ell\ge5$ the $\Z/\ell^m$-modules spanned by the
+generating functions of $p\big((\ell^bn+1)/24\big)$ stabilize as $b$ grows within a parity class, with stable rank at
+most $R_\ell:=\lfloor(\ell+12)/24\rfloor$. Ramsey's appendix identifies the stable object with the ordinary part of
+$U(\ell^2)$ on overconvergent half-integral weight forms. Boylan and Webb~\cite{BoylanWebb2013} made the
+stabilization quantitative: they introduced an invariant $d_\ell$ of the mod-$\ell$ action, proved that the
+stabilization index satisfies $b_\ell(m)\le2(d_\ell+1)m-1$, and verified $d_\ell=0$ by computer for $5\le\ell<1300$,
+so that $b_\ell(m)\le 2m-1$ in that range. Belmont, Lee, Musat and Trebat-Leder~\cite{BLMT2014} extended the framework
+to $r$-coloured partitions and conjectured that $d_\ell(r)=0$ for all $\ell\ge r+5$; they describe the question of when
+$d_\ell(r)$ vanishes as open.
+
+\subsection{Main results}
+Throughout, $\ell$ is prime, $q=e^{2\pi iz}$, $\eta(z)=q^{1/24}\prod_{n\ge1}(1-q^n)$, and for $b\ge0$
+\[
+  P_\ell(b)=\sum_{n\ge0,\ 24\mid\ell^bn+1}p\!\left(\frac{\ell^bn+1}{24}\right)q^{n/24}.
+\]
+Since $\ell^2\equiv1\pmod{24}$, the series $P_\ell(b)$ and $P_\ell(b+2)$ have the same support.
+
+\begin{mainthm}[Atkin--O'Brien congruences for $\ell=17,19,23$]\label{thm:AO}
+Let $\ell\in\{13,17,19,23\}$ and $\kappa^{(0)}_\ell=6,6,10,5$ respectively. There is $\kappa_\ell\in\Zl$ with
+$\kappa_\ell\equiv\kappa^{(0)}_\ell\pmod\ell$ such that for every $m\ge1$ and every $n\ge0$ with $24\mid\ell^mn+1$,
+\begin{equation}\label{eq:AO}
+  p\!\left(\frac{\ell^{m+2}n+1}{24}\right)\equiv\kappa_\ell\; p\!\left(\frac{\ell^{m}n+1}{24}\right)\pmod{\ell^m}.
+\end{equation}
+\end{mainthm}
+
+For $\ell=13$ this is the Atkin--O'Brien theorem, with the additional information that one $13$-adic constant
+serves for all $m$; its reduction modulo $13^2$ is Atkin and O'Brien's $K_2=45$. The proof is different from theirs:
+it uses Katz expansions and overconvergence bounds rather than modular equations of level $13$.
+
+\begin{mainthm}[exactness]\label{thm:exact}
+Let $\ell\in\{13,17,19,23\}$. For every $b\ge1$ and every $c\in\Zl$ there is $n\ge0$ with $24\mid\ell^bn+1$ and
+\[
+  p\!\left(\frac{\ell^{b+2}n+1}{24}\right)\not\equiv c\; p\!\left(\frac{\ell^{b}n+1}{24}\right)\pmod{\ell^{b+1}}.
+\]
+Consequently the Boylan--Webb index (Definition~\ref{def:bw}) is $b_\ell(m)=2\lfloor m/2\rfloor+1$ for all $m\ge1$.
+\end{mainthm}
+
+Thus the start $b=m$ in Theorem~\ref{thm:AO} cannot be lowered, and the bound $2m-1$ is not sharp at these four primes
+for $m\ge3$. This is consistent with Boylan and Webb's remark that $2m-1$ is sharp in their computed cases with
+$\ell\ge29$.
+
+For the remaining results let $\lambda=(\ell-3)/2$, let $\nu_\eta$ be the multiplier system of $\eta$, and put
+$\cS_\ell=S_{\lambda+\frac12}(\SL,\nu_\eta^{-\ell})$, a space of dimension $R_\ell$.
+
+\begin{mainthm}[all primes $\ell\ge13$]\label{thm:all}
+Let $\ell\ge13$ be prime.
+\begin{enumerate}[label=(\roman*)]
+\item\label{it:A} $U_{\ell^2}$ is injective modulo $\ell$ on $\cS_\ell$: if $h\in\cS_\ell$ has $\ell$-integral coefficients
+  and $U_{\ell^2}h\equiv0\pmod\ell$, then $h\equiv0\pmod\ell$.
+\item\label{it:d} The Boylan--Webb invariant vanishes: $d_\ell=0$.
+\item\label{it:b} $b_\ell(m)\le2m-1$ for every $m\ge1$.
+\item\label{it:rec} For every $m\ge1$ there are integers $a_0,\dots,a_{R_\ell-1}$ such that for all $b\ge2m-1$ and all $n$
+  with $24\mid\ell^bn+1$,
+  \[
+    p\!\left(\frac{\ell^{b+2R_\ell}n+1}{24}\right)\equiv\sum_{i=0}^{R_\ell-1}a_i\,p\!\left(\frac{\ell^{b+2i}n+1}{24}\right)\pmod{\ell^m}.
+  \]
+\item\label{it:r} The odd stable module $\Lambda^{\mathrm{odd}}(b,m)$ is generated by at most $R_\ell$ elements for odd
+  $b\ge 2m-1$.
+\end{enumerate}
+\end{mainthm}
+
+Item~\ref{it:d} is the case $r=1$ of the conjecture of~\cite{BLMT2014}. Our proof of~\ref{it:b} does not go through
+Boylan--Webb's Theorem~1.2; it gives the recurrence~\ref{it:rec} directly. The key input to~\ref{it:A} is an ordinarity
+statement for newforms of weight $\ell-3$ on $\Gamma_0(6)$ (Proposition~\ref{prop:ord}), transferred to half-integral
+weight by the explicit Shimura lifts of Ahlgren, Andersen and Dicks~\cite{AAD2023}.
+
+\begin{mainthm}[exact thresholds for $29\le\ell\le139$]\label{thm:sharp}
+For every prime $29\le\ell\le139$ and every $m\ge1$, $b_\ell(m)=2m-1$.
+\end{mainthm}
+
+Together with Theorem~\ref{thm:exact}, this determines $b_\ell(m)$ for every $m$ at every prime $13\le\ell\le139$.
+Boylan and Webb computed $b_\ell(m)$ for $m\le3$ at $\ell\le29$ and for $m\le2$ at $\ell\le89$~\cite[\S6.1]{BoylanWebb2013}.
+
+\subsection{Formal verification}
+Every statement above is a theorem of the Lean~4 library accompanying this paper~\cite{RamanujanLean}, built on
+Mathlib~\cite{Mathlib2020}. The formal statements quantify over the actual partition counts
+\lean{Fintype.card (Nat.Partition n)} and the $\ell$-adic integers \lean{PadicInt}, and the transitive dependency
+closure of each proof uses only the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}. Finite
+computations are checked by the Lean kernel (\lean{decide +kernel}); no external computation is trusted.
+Section~\ref{sec:lean} lists the declarations and explains what the formalization does and does not certify.
+In particular, the formal definitions of the Boylan--Webb invariants were written from their paper and should be
+compared with it by a specialist (Remark~\ref{rem:defs}).
+
+\subsection{Relation to the literature}
+For $\ell=17,19,23$ we have not found Theorem~\ref{thm:AO} in the literature. Folsom--Kent--Ono~\cite{FKO2012} give
+recurrences from some starting index for every $m$; the content of Theorem~\ref{thm:AO} at these primes is the start
+$b=m$ and, with Theorem~\ref{thm:exact}, its optimality. Guerzhoy~\cite{Guerzhoy2006,Guerzhoy2010} proved Atkin's
+conjectures for the coefficients of $j$ at the primes $\ell\le23$, with a starting index that is not made explicit;
+Koike and Katz~\cite{Katz1973} treated $\ell=13$ for $j$. Hughes~\cite{Hughes1991} develops level-$289$ machinery for
+powers of $17$ but proves only Ramanujan-type vanishing congruences for coloured partitions, and nothing about the
+recurrence for $p(n)$. For Theorem~\ref{thm:all}, Boylan and Webb verified $d_\ell=0$ by computer for $\ell<1300$, and
+Garvan--Shomanov~\cite{GarvanShomanov2025} remark on $b_\ell(m)=2m-1$ for $5\le\ell\le31$ in that computed range; we have
+not found a proof of $d_\ell=0$ for all $\ell$ in~\cite{FKO2012,BoylanWebb2013,BLMT2014,ElGuindyGhazy2024,Webb2011}
+or in~\cite{AAD2023}. These literature checks are ours and are not exhaustive.
+
+% =====================================================================
+\section{Notation and the Boylan--Webb invariants}\label{sec:notation}
+% =====================================================================
+
+\subsection{Operators}
+We follow~\cite{BoylanWebb2013}. On series in $q^{1/24}$ let $U=U_\ell$ act by $U\big(\sum a(n)q^{n/24}\big)=\sum
+a(\ell n)q^{n/24}$, and let $V(f)(z)=f(\ell z)$. Put
+\[
+  \Phi=\Phi_\ell=\frac{\eta(\ell^2z)}{\eta(z)},\qquad D(f)=U(\Phi f),\qquad X=D\circ U,
+\]
+where $X$ applies $U$ first. Define $L(0)=1$ and, for $b\ge1$, $L(b)=D\,L(b-1)$ if $b$ is odd and $L(b)=U\,L(b-1)$ if
+$b$ is even. Then $L(b)=\eta(\ell z)P_\ell(b)$ for odd $b$ and $L(b)=\eta(z)P_\ell(b)$ for even $b$, and each $L(b)$
+with $b\ge1$ is a cusp form of weight $0$ on $\Gamma_0(\ell)$ with $\ell$-integral coefficients.
+
+\subsection{Mod-$\ell$ spaces}
+Let $\Sb=S_{\ell-1}(\Fl)$ and $\Mb=M_{\ell-1}(\Fl)=\Fl\oplus\Sb$, using $E_{\ell-1}\equiv1\pmod\ell$. Let $\Ub,\Db,\Xb$ be
+the reductions of $U,D,X$ modulo $\ell$. Write $\ell\equiv j\pmod{24}$ with $j\in\{1,5,7,11,13,17,19,23\}$,
+$t=\lfloor\ell/24\rfloor$, $\delta=(\ell^2-1)/24$, $\rho=(j\ell-1)/24$ and $k'=\ell-1-12t$, and put
+\[
+  \cV=\Delta^t S_{k'}(\Fl)\subseteq\Sb .
+\]
+Let $d=\dim S_{\ell-1}$. Then $\dim\cV=R_\ell=\lceil d/2\rceil$ (a case check on $j$).
+
+\subsection{The invariants}
+\begin{definition}[Boylan--Webb]\label{def:bw}
+For $b,m\ge1$ let $\Lambda^{\mathrm{odd}}(b,m)$ be the $\Z/\ell^m$-span of the reductions modulo $\ell^m$ of $L(b')$ for
+odd $b'\ge b$. The index $b_\ell(m)$ is the least odd $b$ such that $X:\Lambda^{\mathrm{odd}}(b,m)\to
+\Lambda^{\mathrm{odd}}(b+2,m)$ is bijective~\cite[Thm.~1.4, Remark~1]{BoylanWebb2013}. Let $\cV_{\mathrm{inv}}$ be the
+largest subspace of $\Sb$ on which $\Xb$ is bijective. The invariant $d_\ell$ is the least $t'\ge0$ such that
+$\Xb^{t'}\Db f\in\cV_{\mathrm{inv}}$ for all $f\in\Mb$~\cite[(5.1)]{BoylanWebb2013}.
+\end{definition}
+
+\begin{remark}\label{rem:defs}
+In the formalization these are \lean{BLBound.Lam}, \lean{BLBound.bEll} and \lean{BLBound.dEll}. Note that
+$b_\ell(m)$ is by definition odd; the unrestricted start of the recurrence in Theorem~\ref{thm:AO} is $m$, and the
+least odd index at which the odd chain stabilizes is then $2\lfloor m/2\rfloor+1$. The test for $d_\ell$ runs over all
+of $\Mb$, including the Eisenstein direction.
+\end{remark}
+
+% =====================================================================
+\section{The overconvergent set-up}\label{sec:setup}
+% =====================================================================
+
+In this section $\ell\ge13$. Let $E=E_{\ell-1}$, normalized so that $E\equiv1\pmod\ell$, and let $v$ be the valuation on
+$\Cl$ with $v(\ell)=1$.
+
+\subsection{Katz expansions}
+For $i\ge0$ choose a saturated submodule $B_i\subset M_{i(\ell-1)}(\Zl)$ complementary to $E\cdot
+M_{(i-1)(\ell-1)}(\Zl)$, with $B_0=\Zl$ and $B_1=S_{\ell-1}(\Zl)$. A weight-$0$ overconvergent form has a unique Katz
+expansion $f=\sum_{i\ge0}b_i/E^i$ with $b_i\in B_i\otimes\Ql$~\cite[\S2.6]{Katz1973}. Fix bases and let $v_i(f)$ be the
+minimum valuation of the coordinates of $b_i$. For $0<v(r)<1/(\ell+1)$ put
+$B_E(r)=\{f:\ v_i(f)\ge i\,v(r)\ \forall i\}$.
+
+\begin{proposition}[coefficients versus the sup norm]\label{prop:K}
+Let $0<v(r)<1$. A Katz series satisfies $v_i(f)\ge i\,v(r)$ for all $i$ if and only if $|f(x)|\le1$ at every
+$x=(E',\omega)$ with $v(E_{\ell-1}(x))\le v(r)$.
+\end{proposition}
+\begin{proof}[Sketch]
+Katz's integral model of the region is $A[Y]/(EY-r)$; its special fibre is reduced because the Hasse invariant has
+simple zeros (Igusa~\cite{Igusa1958}), so integrality on the model is the pointwise bound.
+\end{proof}
+
+\subsection{Four inputs}
+Let $s=(\ell+1)/2$ and
+\[
+  W=\frac{\eta(\ell^2z)}{\eta(z)^{\ell^2}},\qquad Q=E\,\frac{\eta(\ell z)^2}{\eta(z)^{2\ell}},\qquad G=\frac{E}{V(E)},
+\]
+so that $\Phi=\Delta^\delta W$, and $E^sW$ is a weight-$0$ function on $X_0(\ell^2)$ by Newman's
+criterion~\cite{Newman1959}.
+\begin{enumerate}[label=(I\arabic*)]
+\item\label{I1} \emph{$U$-contraction.} $\ell\,U(B_E(r))\subseteq B_E(r^\ell)$ and $G\in1+\fm B_E(r)$
+  (Katz~\cite{Katz1973}, Wan~\cite{Wan1998}, Vonk~\cite[Thm.~B]{Vonk2015}).
+\item\label{I2} \emph{Sharp radius.} $Q\in1+\fm B_E(r^\ell)$; equivalently $v_i(Q)\ge\lceil\ell i/(\ell+1)\rceil$ and $Q\equiv1\pmod\ell$.
+\item\label{I3} \emph{Frobenius.} $V(B_E(r^\ell))\subseteq B_E(r)$.
+\item\label{I4} \emph{Base case} (only for $\ell\le23$). $L(b+2)\equiv\kappa^{(0)}_\ell L(b)\pmod\ell$ for $b\ge1$.
+\end{enumerate}
+
+\emph{Proof of~\ref{I3}.} For $x=(E',\omega)$ with $v(E_{\ell-1}(x))=v\le v(r)$, $Vf(x)=f(E'/H,\check\pi^*\omega)$
+where $H$ is the canonical subgroup, and $v(E_{\ell-1}(E'/H))=\ell v$ by Katz~\cite[3.10.7]{Katz1973} (see
+Buzzard~\cite[Thm.~3.3(ii)]{Buzzard2003}). Proposition~\ref{prop:K} gives $Vf\in B_E(r)$.
+
+\emph{Proof of~\ref{I2}.} Let $0<v<\ell/(\ell+1)$. From the Newton polygon of $[\ell]$ on the formal group, the
+nonzero points of the canonical subgroup have valuation $(1-v)/(\ell-1)$. Lubin's quotient~\cite{Lubin1967} gives a
+N\'eron generator $\omega_0'$ on $E'/H$ with $\check\pi^*\omega=\lambda\omega_0'$ and $v(\lambda)=v$. Hence
+$v\big(V\Delta/\Delta^\ell(x)\big)=-12v$. From $Q^{12}=E^{12}\,V\Delta/\Delta^\ell$ we get $|Q(x)|=1$ on the region
+$v(E)<\ell/(\ell+1)$, and $Q=E/A_\ell$ with $A_\ell=\eta^{2\ell}/\eta(\ell z)^2$ analytic and nonvanishing there.
+Proposition~\ref{prop:K} at every such radius gives $v_i(Q)\ge\lceil\ell i/(\ell+1)\rceil$, and $Q\equiv1\pmod\ell$ as
+a $q$-series.
+
+From~\ref{I1}, letting $v(r)\uparrow1/(\ell+1)$,
+\begin{equation}\tag{UB}\label{eq:UB}
+  v_i\big(U(b/E^j)\big)\ge\Big\lceil\frac{\ell i-j}{\ell+1}\Big\rceil-1\qquad(b\in B_j).
+\end{equation}
+The identity $(E^sW)^2=Q^\ell\,V(Q)\,G$ and~\ref{I1}--\ref{I3} give $E^sW\in B_E(r)$, and then
+\begin{equation}\tag{DB}\label{eq:DB}
+  v_i\big(D(b/E^j)\big)\ge\Big\lceil\frac{\ell i-j-s}{\ell+1}\Big\rceil-1\qquad(b\in B_j).
+\end{equation}
+
+% =====================================================================
+\section{Proof of Theorem~\ref{thm:AO}}\label{sec:proofAO}
+% =====================================================================
+
+\subsection{Envelopes}
+Put $\alpha(i)=\lceil(\ell i-2)/(\ell+1)\rceil$, $\beta(i)=\lceil(\ell i-2-s)/(\ell+1)\rceil$, and for
+$\gamma\in\{\alpha,\beta\}$, $c\ge0$,
+$A_c(\gamma)=\{f\text{ cuspidal}:\ v_i(f)\ge\max(0,\gamma(i)-c)\ \forall i\}$.
+
+\begin{lemma}[envelope lemma]\label{lem:env}
+For every prime $\ell\ge13$, \eqref{eq:UB} and \eqref{eq:DB} imply $U(A_2(\beta))\subseteq A_1(\alpha)$,
+$D(A_2(\alpha))\subseteq A_1(\beta)$, $U(A_1(\beta))\subseteq A_1(\alpha)$ and $D(A_1(\alpha))\subseteq A_1(\beta)$.
+\end{lemma}
+\begin{proof}
+$v_i(Uf)\ge\min_j\big(v_j(f)+u(i,j)\big)$ with $u$ the right side of~\eqref{eq:UB}, and similarly for $D$. For $j\le2$
+the shift is exact; for $j\ge3$ the slack $(\ell-1)j/(\ell+1)-c$ exceeds the loss. The tightest case, the $U$-step at
+$j=3$, needs $\ell>11$.
+\end{proof}
+
+\subsection{Base case}
+\begin{lemma}\label{lem:base}
+Let $\ell\in\{13,17,19,23\}$, so $\dim S_{\ell-1}=1$. For $b\ge1$, $\Lb(b)$ is a nonzero element of the line $\Sb$, and
+$\Lb(b+2)=\kappa^{(0)}_\ell\Lb(b)$.
+\end{lemma}
+\begin{proof}
+$\Ub$ is invertible on $\Sb$ (Lemma~\ref{lem:Uinv}) and $\Db(\Mb)\subseteq\cV$ (Lemma~\ref{lem:imageD}), a line here.
+So $\Ub,\Db$ act on $\Sb$ by scalars, and $\Lb(b+2)=\Ub\Db\Lb(b)$ or $\Db\Ub\Lb(b)$ is the product of the scalars times
+$\Lb(b)$. The nonvanishing and the value of the product are finite computations, checked by the Lean kernel with a
+formalized Sturm bound~\cite{Sturm1987}.
+\end{proof}
+
+\subsection{Constant absorption}
+\begin{theorem}\label{thm:induction}
+Let $\varpi\in\mathcal O$, let $M$ be a $\varpi$-torsion-free $\mathcal O$-module, $T_b:M\to M$ linear with $T_{b+2}=T_b$,
+$L(b+1)=T_bL(b)$, and $A_1(b),A_2(b)\subseteq M$ $2$-periodic submodules such that for $b\ge1$:
+(H1) $L(b)\in A_1(b)$; (H2) $T_b(A_2(b))\subseteq A_1(b+1)$; (H3) every $x\in A_1(b)$ is $cL(b)+\varpi y$ with $c\in\mathcal
+O$; (H4) $x\in A_1(b)$, $x=\varpi y$ imply $y\in A_2(b)$; (H5) $L(\beta+2)-\kappa L(\beta)\in\varpi M$ for $\beta\ge1$.
+Then there are $K_0=\kappa,K_1,\ldots$ with $K_{j+1}\equiv K_j\pmod{\varpi^{j+1}}$ and
+$L(\beta+2)-K_jL(\beta)\in\varpi^{j+1}M$ for $\beta\ge j+1$. For $\mathcal O=\Zl$, $\varpi=\ell$, the limit
+$\kappa_\infty$ satisfies $L(b+2)\equiv\kappa_\infty L(b)\pmod{\ell^b}$ for all $b\ge1$.
+\end{theorem}
+\begin{proof}
+Let $\mathbf P(b,k)$ say: for all $\beta\ge b$, $L(\beta+2)-kL(\beta)=\varpi^bg_\beta$ with $g_\beta\in A_2(\beta)$.
+(H5) and (H4) give $\mathbf P(1,\kappa)$. Given $\mathbf P(b,k)$, torsion-freeness gives $g_{\beta+1}=T_\beta g_\beta$.
+By (H2) and (H3), $g_{b+1}=dL(b+1)+\varpi y$, and the same $d$ works for all $\beta\ge b+1$ because
+$g_{\beta+1}-dL(\beta+1)=T_\beta(g_\beta-dL(\beta))$. Hence $\mathbf P(b+1,k+\varpi^bd)$.
+\end{proof}
+
+\subsection{Assembly}
+Take $M$ the cuspidal $q$-series with integral Katz expansion, $T_b=U$ for odd $b$ and $D$ for even $b$, and
+$A_c(b)=A_c(\beta)$ or $A_c(\alpha)$ by parity. (H1) and (H2) are Lemma~\ref{lem:env}. For (H3), $x\in A_1(\gamma)$ has
+$x\equiv b_1\pmod\ell$ with $b_1\in\Sb=\Fl\Lb(b)$, using $E\equiv1$ and Lemma~\ref{lem:base}; this is the only place
+where $\dim S_{\ell-1}=1$ is used. (H4) is the mod-$\ell$ independence of the pieces $B_i$
+(Swinnerton-Dyer~\cite{SwinnertonDyer1973}). (H5) is Lemma~\ref{lem:base}. Theorem~\ref{thm:induction} gives
+$P_\ell(b+2)\equiv\kappa_\ell P_\ell(b)\pmod{\ell^b}$, which is~\eqref{eq:AO} with $m=b$. \qed
+
+\begin{remark}
+For $\ell=29,31$ every hypothesis holds except (H3), since $\dim S_{\ell-1}=2$; this matches the sharpness of $2m-1$
+there (Theorem~\ref{thm:sharp}).
+\end{remark}
+
+% =====================================================================
+\section{Proof of Theorem~\ref{thm:exact}}\label{sec:exact}
+% =====================================================================
+
+Let $\ell\in\{13,17,19,23\}$ and $\kappa=\kappa_\ell$. Define the normalized errors
+\[
+  g_b=\frac{L(b+2)-\kappa L(b)}{\ell^b}\qquad(b\ge1),
+\]
+which are integral by Theorem~\ref{thm:AO}. The proof of Theorem~\ref{thm:AO} shows more: $g_b$ lies in the offset-$2$
+envelope $A_2$ of its parity, and $T_bg_b=\ell\,g_{b+1}$.
+
+Let $\bar f$ span the line $\Sb$, so that $\Lb(b)\in\Fl^\times\bar f$ for all $b\ge1$ (Lemma~\ref{lem:base}).
+Observe that $L(b+2)\equiv cL(b)\pmod{\ell^{b+1}}$ for some $c\in\Zl$ if and only if $c\equiv\kappa\pmod{\ell^b}$ and
+$\bar g_b\in\Fl\bar f$: indeed, writing $c=\kappa+\ell^bu$, we have $L(b+2)-cL(b)=\ell^b(g_b-uL(b))$.
+
+\begin{proposition}\label{prop:exactstep}
+If $\bar g_b\notin\Fl\bar f$, then $\bar g_{b+1}\notin\Fl\bar f$.
+\end{proposition}
+\begin{proof}[Outline]
+Write $T_bg_b$ as the image of an element of the offset-$2$ envelope. Its part beyond Katz index $2$ (the
+offset-$3$ tail) reduces, after one $U$ or $D$ step, into $\Fl+\Fl\bar f$, where $\bar f$ spans $\Sb$; this uses the
+ceiling inequalities behind Lemma~\ref{lem:env} one level further. Choose coefficient functionals $w_1,\dots,w_r$ that
+vanish on $1$ and on $\bar f$; a nonzero observation therefore certifies $\bar g_{b+1}\notin\Fl+\Fl\bar f$. They see
+$\bar g_{b+1}=\overline{T_bg_b/\ell}$ through the residues modulo $\ell^2$ of
+$U(B_k/E^2)$ and $D(B_k/E^2)$ for a basis $B_k$ of the weight-$2(\ell-1)$ cusp forms (the bases are
+$\Delta E_4^3,\Delta^2$ for $\ell=13$; $\Delta E_4^5,\Delta^2E_4^2$ for $17$; $\Delta E_4^6,\Delta^2E_4^3,\Delta^3$ for $19$;
+$\Delta E_4^8,\Delta^2E_4^5,\Delta^3E_4^2$ for $23$). A finite check over $\Fl^n$, decided by the Lean kernel, shows that
+every admissible state $\bar g_b\notin\Fl\bar f$ produces a nonzero observation of $\bar g_{b+1}$, at both the $U$
+and the $D$ steps.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact}]
+Base case: no $c\in\Zl$ satisfies $L(3)\equiv cL(1)\pmod{\ell^2}$, which follows from a $2\times2$ determinant of
+partition values that is nonzero modulo $\ell^2$. By the observation above, $\bar g_1\notin\Fl\bar f$, and by
+Proposition~\ref{prop:exactstep} and induction $\bar g_b\notin\Fl\bar f$ for all $b\ge1$. By the observation again, no
+$c\in\Zl$ satisfies $L(b+2)\equiv cL(b)\pmod{\ell^{b+1}}$. Comparing coefficients, through the index map
+$n\mapsto(\ell^bn+1)/24$, gives the statement for $p(n)$.
+
+For $b_\ell(m)$: by Theorem~\ref{thm:AO}, $\Lambda^{\mathrm{odd}}(b,m)$ is free of rank one generated by $L(b)$ for
+odd $b\ge m$, and $X$ acts by the unit $\kappa_\ell$, so $b_\ell(m)\le2\lfloor m/2\rfloor+1$. Conversely, if $X$ were
+bijective from $\Lambda^{\mathrm{odd}}(b,m)$ for some odd $b<m$, then $L(b+2)\equiv cL(b)\pmod{\ell^{b+1}}$ for some $c$,
+contradicting exactness.
+\end{proof}
+
+Numerically, the Atkin index $b=m$ is attained for $m\le16$ in a validated truncated model; this computation is not
+part of the proof.
+
+% =====================================================================
+\section{Proof of Theorem~\ref{thm:all}}\label{sec:all}
+% =====================================================================
+
+\subsection{Filtration lemmas}
+For a mod-$\ell$ modular form $f$ let $\w(f)$ be its filtration and $\theta=q\,d/dq$. We use: $\w(\theta f)\le\w(f)+\ell+1$
+with equality iff $\ell\nmid\w(f)$; $U\equiv T_\ell$ on $M_k\bmod\ell$ for $k\ge2$ and $\w(Uf)\le\ell+(\w(f)-1)/\ell$;
+and $Uf=0$ iff $\theta^{\ell-1}f=f$~\cite{SerreBourbaki1973,SwinnertonDyer1973,Katz1977,Jochnowitz1982}. In the
+formalization these are proved directly, at level one and at level six, through an explicit integral polynomial model
+(Section~\ref{sec:lean}).
+
+\begin{lemma}\label{lem:Uinv}
+For $\ell\ge7$, $\Ub$ is invertible on $\Sb$.
+\end{lemma}
+\begin{proof}
+A nonzero $f\in\Sb$ has $\w(f)=\ell-1$. If $Uf=0$, the theta cycle starting in weight $\ell-1$ has low point
+$\w(\theta^2f)=4$, so $\theta^2f=cE_4$; constant terms force $c=0$, whence $f=\theta^{\ell-3}\theta^2f=0$.
+\end{proof}
+
+\begin{lemma}[image of $\Db$]\label{lem:imageD}
+For $\ell\ge13$, $\Db(\Mb)\subseteq\cV$.
+\end{lemma}
+\begin{proof}
+Modulo $\ell$, $\Phi\equiv\Delta^\delta=V(\Delta^t)\Delta^\rho$, so $\Db f=\Delta^tU(\Delta^\rho f)$. The filtration of
+$U(\Delta^\rho f)$ is at most $\ell+(12\rho+\ell-2)/\ell$, lies in the class of $k'$ modulo $\ell-1$, and is therefore at
+most $k'$; its constant term vanishes.
+\end{proof}
+
+\subsection{The dictionary with half-integral weight}
+Division by $\eta^j$ identifies $S_{k'}$ with $\cS_\ell$, and $\cV\equiv\eta(\ell z)\cS_\ell\pmod\ell$. For
+$F=\Delta^tG\in\cV$ one computes
+\begin{equation}\label{eq:dict}
+  \Xb F=\Delta^t\,\eta^j\,U_{\ell^2}\!\big(G/\eta^j\big),
+\end{equation}
+using $U(V(A)B)=AU(B)$ and $\Delta^{j\delta}\equiv V_{\ell^2}(\eta^j)/\eta^j$. So $\Xb|_{\cV}$ is $U_{\ell^2}$ on $\cS_\ell$
+modulo $\ell$, and $\Xb(\Sb)\subseteq\cV$.
+
+\subsection{Ordinarity in weight $\ell-3$ at level six}
+\begin{proposition}\label{prop:ord}
+Let $\ell\ge13$ and let $f$ be a nonzero mod-$\ell$ modular form of weight $\ell-3$ on $\Gamma_0(6)$ on which $U_2$ and
+$U_3$ act by $\leg{2}{\ell}2^{(\ell-5)/2}$ and $\leg{3}{\ell}3^{(\ell-5)/2}$. Then $U_\ell f\ne0$.
+\end{proposition}
+\begin{proof}
+Suppose $U_\ell f=0$. Then $\theta^{\ell-1}f=f$, and the filtration bookkeeping of the theta cycle, started in weight
+$\ell-3$, forces $\w(\theta^4f)=6$. Since $U_p\theta=p\,\theta U_p$ and $2^{(\ell-1)/2}\equiv\leg2\ell$, the form
+$\theta^4f$ has $U_2$-eigenvalue $4$ and $U_3$-eigenvalue $9$. On $M_6(\Gamma_0(6))$, which has dimension $7$, the
+operators satisfy
+\[
+  (U_3+9)(U_2^2+6U_2+32)(U_2-1)(U_2-32)=0,
+\]
+and the polynomial takes the value $-108864=-2^6\cdot3^5\cdot7$ at $(U_2,U_3)=(4,9)$, which is a unit for $\ell\ge13$.
+So $\theta^4f=0$, contradicting $\theta^{\ell-1}f=f\ne0$.
+\end{proof}
+
+The identity on $M_6(\Gamma_0(6))$ is proved from an explicit integral basis of eta quotients and their
+$q$-expansions; it holds over every coefficient ring and so descends to characteristic $\ell$. The proposition needs no
+lifting lemma and no multiplicity-one statement.
+
+\subsection{Proof of Theorem~\ref{thm:all}\ref{it:A}}
+Let $h=\sum a(n)q^{n/24}\in\cS_\ell$ be $\ell$-integral with $U_{\ell^2}h\equiv0$. For squarefree $t\equiv-\ell\pmod{24}$
+consider the explicit lift of Ahlgren, Andersen and Dicks~\cite[Thm.~1.1]{AAD2023}:
+\[
+  \mathcal S_t(h)=\sum_{n\ge1}\Big(\sum_{de=n}\leg{d}{t}d^{\lambda-1}\leg{12}{e}\,a(te^2)\Big)q^n,
+\]
+a modular form of weight $\ell-3$ on $\Gamma_0(6)$. A direct computation with the lift formula shows that $U_{\ell^2}h\equiv0$ implies
+$U_\ell\mathcal S_t(h)\equiv0\pmod\ell$, and that
+$U_2,U_3$ act on $\mathcal S_t(h)$ by the scalars of Proposition~\ref{prop:ord}. Hence $\mathcal S_t(h)\equiv0$ for every
+such $t$. The lift is triangular in $e$, so $a(te^2)\equiv0$ for all $t,e$; every index $n$ in the support of $h$ has the
+form $te^2$ with $t$ squarefree and $t\equiv-\ell\pmod{24}$. So $h\equiv0$. \qed
+
+Our formal proof of~\cite[Thm.~1.1]{AAD2023} follows their theta-kernel construction; the changes we needed are recorded
+in the repository.
+
+\subsection{Corollaries}
+\emph{(ii)} By~\ref{it:A} and~\eqref{eq:dict}, $\Xb$ is bijective on $\cV$, so $\cV=\Xb(\cV)\subseteq\Db(\Sb)\subseteq
+\Db(\Mb)\subseteq\cV$ by Lemma~\ref{lem:imageD}. Since $\ker\Xb=\Ub^{-1}(\ker\Db)$ has dimension $d-R_\ell$ by
+Lemma~\ref{lem:Uinv}, we get $\Sb=\cV\oplus\ker\Xb$. Hence $\cV_{\mathrm{inv}}=\cV\supseteq\Db(\Mb)$ and $d_\ell=0$.
+
+\emph{(iii)--(v)} Let $\chi\in\Z[x]$ be a monic lift of the characteristic polynomial of $\Xb|_{\cV}$; $\chi(0)$ is
+prime to $\ell$ by~\ref{it:A}. Alternating division by $\ell$ with $X$ inside the envelopes of Section~\ref{sec:proofAO}
+(which hold for all $\ell\ge13$) shows by induction on $m$ that
+$\chi(X)^mL(b)\equiv0\pmod{\ell^m}$ for odd $b\ge2m-1$, and the same for even $b$ with $U\circ D$. Since $\chi(0)$ is a
+unit, each $L(b)$ is a fixed $\Z$-combination of $L(b+2),\dots,L(b+2\deg\chi^m)$ modulo $\ell^m$, which gives
+$b_\ell(m)\le 2m-1$ without~\cite[Thm.~1.2]{BoylanWebb2013}. Taking $\chi$ of degree $R_\ell$ and showing that $R_\ell$
+consecutive terms span $\Lambda^{\mathrm{odd}}(2m-1,m)$ gives the recurrence~\ref{it:rec}. For~\ref{it:r}, the
+$\ell$-torsion of $\Lambda^{\mathrm{odd}}(b,m)$ injects into $\cV$, and the number of generators of a finite abelian
+$\ell$-group equals the rank of its $\ell$-torsion. \qed
+
+\begin{remark}[the prime $607$]
+Boylan and Webb report a rank deficit $r_{607}=R_{607}-1=24$~\cite[\S6.1]{BoylanWebb2013}. Our formalization proves that
+$\Lambda^{\mathrm{odd}}$ is free of rank $24$ for $m=1$, that it is isomorphic to $(\Z/607^2)^{24}\oplus\Z/607$ for
+$m=2$, and that its least number of generators is $25$ for every $m\ge2$. Boylan and Webb do not define rank for a
+non-free module; under the free-summand reading our results agree with theirs. This is a clarification, not a
+correction.
+\end{remark}
+
+As a by-product the formalization contains a proof of the theorem of Ahlgren and Boylan~\cite{AhlgrenBoylan2003}:
+for $\ell\ge13$ and $0\le\beta<\ell$ there is $n$ with $\ell\nmid p(\ell n+\beta)$. Our argument (via the filtration of
+$U(\Delta^\delta)$ and separation of weight classes) was reconstructed independently and not compared line by line with
+the published proof.
+
+% =====================================================================
+\section{Proof of Theorem~\ref{thm:sharp}}\label{sec:sharp}
+% =====================================================================
+
+By Theorem~\ref{thm:all}\ref{it:b} it suffices to show $b_\ell(m)\ge2m-1$, i.e.\ that $X:\Lambda^{\mathrm{odd}}(b,m)\to
+\Lambda^{\mathrm{odd}}(b+2,m)$ is not bijective for odd $b<2m-1$. The criterion is $\ell$-adic. Let $r$ be the order of
+the odd recurrence ($r=1$ for $\ell=29,31$; $r=2$ for $37\le\ell\le59$; $r=3,4,5$ for $61\le\ell\le139$). A Hensel lift
+gives an $\ell$-adic recurrence
+\[
+  L(2n+1+2r)-\sum_{i<r}\kappa_iL(2n+1+2i)=\ell^{n+1}G_n
+\]
+with integral error terms $G_n$. If $s$ coefficient functionals that see $L(\text{odd})$ only through the recurrence,
+applied to $UG_n$, form a vector that evolves by an invertible $s\times s$ matrix $\Theta$ modulo $\ell$, then
+$L(b)\notin\Lambda^{\mathrm{odd}}(b+2,m)$ for odd $b<2m-1$, and the claim follows (\lean{BLBound.not\_mem\_of\_errorsR}).
+For each prime the required finite data, namely the recurrence coefficients, the functionals, $\Theta$ and its inverse,
+come from one kernel-checked evaluation of packed $q$-series modulo $\ell^2$ through degree a small multiple of $\ell^2$
+(for example $3\ell^2+1$ when $r=2$). For
+example, at $\ell=37,41,43,47$ the error law is a scalar $\theta=20,31,31,17$; at $\ell=53,59$, $\Theta$ is $2\times2$ with
+characteristic polynomials $(x+18)(x+28)$ and $(x+46)(x+58)$.
+
+A uniform proof for all $\ell\ge29$ would follow from a nonvanishing statement for the seed of the contracting part
+(``G5''), which we have not been able to prove; see Section~\ref{sec:open}.
+
+% =====================================================================
+\section{The formalization}\label{sec:lean}
+% =====================================================================
+
+\subsection{Formal statements}
+The main declarations are listed in Table~\ref{tab:decls}. For instance, the case $\ell=13$ of
+Theorem~\ref{thm:AO} reads
+\begin{alltt}\small
+theorem OrdQuot.atkin_obrien_13 :
+  \(\exists\) \(\kappa\) : \(\mathbb{Z}\)_[13], (\(\exists\) d : \(\mathbb{Z}\)_[13], \(\kappa\) = 6 + 13 * d) \(\wedge\)
+    \(\forall\) m, 1 \(\le\) m \(\to\) \(\forall\) n : \(\mathbb{N}\), 24 \(\mid\) 13 ^ m * n + 1 \(\to\)
+      (13 : \(\mathbb{Z}\)_[13]) ^ m \(\mid\)
+        (Fintype.card (Nat.Partition ((13 ^ (m + 2) * n + 1) / 24)) : \(\mathbb{Z}\)_[13])
+        - \(\kappa\) * (Fintype.card (Nat.Partition ((13 ^ m * n + 1) / 24)) : \(\mathbb{Z}\)_[13])
+\end{alltt}
+and Theorem~\ref{thm:all}\ref{it:rec} reads
+\begin{alltt}\small
+theorem BLBound.partition_recurrence (h13 : 13 \(\le\) \(\ell\)) (m : \(\mathbb{N}\)) (hm : 1 \(\le\) m) :
+  \(\exists\) a : Fin ((\(\ell\) + 12) / 24) \(\to\) \(\mathbb{N}\), \(\forall\) b, 2 * m - 1 \(\le\) b \(\to\) \(\forall\) n : \(\mathbb{N}\),
+    24 \(\mid\) \(\ell\) ^ b * n + 1 \(\to\)
+    (\(\ell\) : \(\mathbb{Z}\)) ^ m \(\mid\)
+      (Fintype.card (Nat.Partition
+         ((\(\ell\) ^ (b + 2 * ((\(\ell\) + 12) / 24)) * n + 1) / 24)) : \(\mathbb{Z}\))
+      - \(\sum\) i, (a i : \(\mathbb{Z}\)) *
+          (Fintype.card (Nat.Partition ((\(\ell\) ^ (b + 2 * i) * n + 1) / 24)) : \(\mathbb{Z}\))
+\end{alltt}
+Every constant in these statements comes from Lean core or Mathlib. Division on $\mathbb N$ is exact under the
+divisibility hypotheses.
+
+\begin{table}[ht]
+\centering\small
+\caption{Formal counterparts of the main results (namespace prefix \lean{RamanujanTau.} omitted).}\label{tab:decls}
+\begin{tabular}{@{}p{0.3\textwidth}p{0.62\textwidth}@{}}
+\toprule
+Result & Lean declarations\\
+\midrule
+Theorem~\ref{thm:AO} & \lean{OrdQuot.atkin\_obrien\_13}, \lean{\_17}, \lean{\_19}, \lean{\_23}\\
+Theorem~\ref{thm:exact} & \lean{FiniteArithmetic.ExactAtkin\{13,17,19,23\}.exact},
+  \lean{AtkinExactPartition.partition\_\{13,17,19,23\}}, \lean{AtkinExact.bEll\_\{13,17,19,23\}}\\
+Theorem~\ref{thm:all}\ref{it:A} & \lean{ThetaLift.theoremA\_unconditional}, \lean{ThetaLift.X\_injective\_unconditional},
+  \lean{ThetaLift.aadModularity}\\
+Theorem~\ref{thm:all}\ref{it:d}--\ref{it:r} & \lean{BLBound.dEll\_eq\_zero}, \lean{BLBound.bEll\_le},
+  \lean{BLBound.partition\_recurrence}, \lean{BLBound.chain\_stable}, \lean{BLBound.rEll\_le}\\
+Proposition~\ref{prop:ord} & \lean{TheoremA.U\_ne\_zero\_of\_binary\_sign\_eigenvalues}\\
+Theorem~\ref{thm:sharp} & \lean{FiniteArithmetic.Exact29.bEll\_29}, \lean{Exact31.bEll\_31}, \lean{Rank2At\{37,\dots,47\}},
+  \lean{RankSAt\{53,59\}}, \lean{RankRAt\{61,\dots,139\}} (each \lean{.bEll\_}$\ell$)\\
+Ahlgren--Boylan & \lean{BLBound.ahlgren\_boylan}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{How the formal proof differs from the paper proof}
+\begin{itemize}
+\item Rigid geometry is replaced by pointwise statements about good-reduction Weierstrass curves over $\Cl$: a Katz
+  series is evaluated at $(c_4,-c_6)$, and Proposition~\ref{prop:K} turns pointwise bounds into coefficient bounds.
+  The formalization builds formal groups of Weierstrass curves, Lubin's quotient, V\'elu's formulas, the Tate curve,
+  the Hasse invariant and Deligne's congruence $A\equiv E_{\ell-1}$, Igusa's simple zeros, and Ramanujan's
+  differential equations; none of these was available in Mathlib.
+\item The operators on Katz series are reached through classical Hecke theory: $U(b/E^j)\equiv
+  T_\ell(bE^{R-j})/E^R\pmod{\ell^N}$, and $\ell T_\ell F(W)=\sum_CF(W/C)$ over the subgroups of order $\ell$.
+\item The level-six theory of Section~\ref{sec:all} uses an explicit integral model: homogeneous binary polynomials of
+  degree $2n$ in two series $x,y$ with $x^2,xy,y^2$ the weight-two eta quotients, identified with all of
+  $M_{2n}(\Gamma_0(6))$ over every ring. Serre's derivative, the Hasse invariant and the filtration laws are proved in
+  this model, which avoids a general theory of mod-$\ell$ modular forms.
+\item Half-integral weight enters only through the explicit lift and its modularity; no Hecke operator on
+  half-integral weight forms and no Shimura correspondence (in particular not Yang's theorem~\cite{Yang2014}) is used.
+\end{itemize}
+
+\subsection{Trust and reproduction}
+The audit scripts print each statement's constants and the axioms of the transitive dependency closure; only
+\lean{propext}, \lean{Classical.choice} and \lean{Quot.sound} occur, and \lean{sorryAx} does not. The sources contain no
+\lean{axiom} declarations and no \lean{native\_decide}. All finite certificates are generated by untrusted scripts and
+re-verified by \lean{decide +kernel}; perturbed certificates and false claims (for example $b_{19}(6)=5$) are rejected
+by the kernel. An independent replay with \lean{leanchecker --fresh} passed for the modules containing
+Theorem~\ref{thm:AO}, Theorem~\ref{thm:all} and one exactness instance.
+Toolchain: Lean \lean{v4.30.0-rc2}, Mathlib revision \lean{606efcb7}. Repository:
+\url{https://github.com/tomdif/RamanujanLean}, verification records in \lean{docs/verification/}.
+
+\begin{remark}[what the formalization does not certify]
+The formal proof certifies the theorems as stated in Lean. Whether the Lean definitions of $\Lambda^{\mathrm{odd}}$,
+$b_\ell(m)$ and $d_\ell$ match Boylan and Webb's intended definitions is a question about the paper, not about the
+proof, and should be checked by readers (Remark~\ref{rem:defs}). Theorems~\ref{thm:AO}, \ref{thm:exact}
+and~\ref{thm:all}\ref{it:rec} are stated directly in terms of partition numbers and do not depend on this comparison.
+\end{remark}
+
+% =====================================================================
+\section{Open problems}\label{sec:open}
+% =====================================================================
+\begin{enumerate}
+\item Prove $b_\ell(m)=2m-1$ for all primes $\ell\ge29$. The upper bound is Theorem~\ref{thm:all}; the lower bound
+  reduces to the nonvanishing of the seed of the contracting part of $X$ (``G5''), and an identification of $\Theta$
+  with a Hecke operator. Numerically, $\Theta$ matches $\leg{12}{\ell}\frac15T_\ell$ on a space of level-six newforms
+  of weight $\ell-5$ for all $29\le\ell\le113$.
+\item Determine whether the Folsom--Kent--Ono rank bound $R_\ell$ is attained for all $m$ at every $\ell\ne607$.
+\item Extend Theorems~\ref{thm:AO} and~\ref{thm:exact} to $r$-coloured partitions. We have found that the conjecture
+  $d_\ell(r)=0$ of~\cite{BLMT2014} fails for some even $r$; this will be reported separately.
+\end{enumerate}
+
+\section*{Disclosure}
+The proofs in this paper and their Lean formalization were developed with extensive assistance from large language
+model systems, which proposed arguments, wrote most of the Lean code, and ran the computations. All results are
+certified by the Lean kernel as described in Section~\ref{sec:lean}. The mathematics has not yet been reviewed by an
+independent specialist.
+
+\section*{Acknowledgements}
+The Lean proof of Ramanujan's differential equations adapts code from Sphere-Packing-Lean~\cite{SpherePackingLean}
+(Apache~2.0). We thank the Mathlib community.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}
