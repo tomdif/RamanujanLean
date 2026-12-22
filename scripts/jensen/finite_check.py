@@ -12,7 +12,7 @@ from fractions import Fraction as Fr
 import sympy as sp
 import mpmath as mp
 
-N0 = {2: 200, 3: 380, 4: 643, 5: 973, 6: 1259, 7: 1676, 8: 2300}   # tail certificate start (tail_cert.py)
+N0 = {2: 200, 3: 380, 4: 643, 5: 973, 6: 1259, 7: 1676, 8: 2300, 9: 3065}   # tail certificate start (tail_cert.py)
 NMAX = max(N0.values()) + 10
 p = [0]*(NMAX+1); p[0] = 1
 for n in range(1, NMAX+1):

@@ -1,10 +1,11 @@
 /-
-# The exact Jensen thresholds `N(6) = 610`, `N(7) = 908` and `N(8) = 1269` for the partition function, unconditionally
+# The exact Jensen thresholds `N(6) = 610`, `N(7) = 908`, `N(8) = 1269` and `N(9) = 1701` for the partition function, unconditionally
 
 * `jensen6_tail : JensenTail 6 1259` and `jensen7_tail : JensenTail 7 1676`: the analytic tail. The proof uses
   the Lean-proved Rademacher/Lehmer bound `|p(n) − Mmain n| ≤ Kc e^{U/2}` (`Rademacher.p_sub_main_le`), Taylor
   bounds along the derivative chain of `log Mmain`, the Leibniz chain for `e^φ`, and a kernel-checked
-  fixed-point interval certificate over 16 (d = 6), 25 (d = 7) and 36 (d = 8) boxes in `t₀ = U(n)^{-1/2}`. The last box
+  fixed-point interval certificate over 16 (d = 6), 25 (d = 7), 36 (d = 8) and 58 (d = 9) boxes in `t₀ = U(n)^{-1/2}`
+  (d = 9 uses the copy `TailHP` of the checker with resolution `2^-256`, see `TailHP/Tail9`). The last box
   `t₀ ∈ [0, ·]` covers all large `n`.
 * Combined with the kernel-checked finite ranges (`jensen6_finite`, `jensen7_finite`) and the Laguerre
   failures (`jensen6_fails`, `jensen7_fails`).
@@ -13,9 +14,11 @@ import RamanujanTau.JensenThreshold.Tail.Cover
 import RamanujanTau.JensenThreshold.Tail.Check6
 import RamanujanTau.JensenThreshold.Tail.Check7
 import RamanujanTau.JensenThreshold.Tail.Check8
+import RamanujanTau.JensenThreshold.TailHP.Tail9
 import RamanujanTau.JensenThreshold.Jensen6
 import RamanujanTau.JensenThreshold.Jensen7
 import RamanujanTau.JensenThreshold.Jensen8
+import RamanujanTau.JensenThreshold.Jensen9
 
 set_option autoImplicit false
 
@@ -49,6 +52,10 @@ theorem jensen8_tail : JensenTail 8 2300 :=
   tail_of_boxes newton8 boxes8 tmax8 boxes8_ok cover8_ok (by decide) (by decide) (by norm_num)
     (by norm_num [tmax8])
 
+/-- **The degree-9 tail**: `J^{9,n}` is hyperbolic for every `n ≥ 3065`. -/
+theorem jensen9_tail : JensenTail 9 3065 :=
+  TailHP.jensen9_tail
+
 /-- **`N(6) = 610`**: `J^{6,n}(X) = Σ_{j≤6} C(6,j) p(n+j) X^j` has only real roots for every `n ≥ 610`,
 and `J^{6,609}` does not. -/
 theorem jensen6_threshold_unconditional :
@@ -64,5 +71,10 @@ theorem jensen7_threshold_unconditional :
 theorem jensen8_threshold_unconditional :
     (∀ n, 1269 ≤ n → Hyperbolic (jensen 8 n)) ∧ ¬ Hyperbolic (jensen 8 1268) :=
   jensen8_threshold jensen8_tail
+
+/-- **`N(9) = 1701`**: `J^{9,n}` has only real roots for every `n ≥ 1701`, and `J^{9,1700}` does not. -/
+theorem jensen9_threshold_unconditional :
+    (∀ n, 1701 ≤ n → Hyperbolic (jensen 9 n)) ∧ ¬ Hyperbolic (jensen 9 1700) :=
+  jensen9_threshold jensen9_tail
 
 end JensenThreshold
