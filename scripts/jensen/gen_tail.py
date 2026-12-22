@@ -1,5 +1,5 @@
 """Generate the tail boxes (t0 = U(n)^{-1/2} intervals) for the Lean checker `checkBox d (d+3) 60`.
-For d >= 9 the boxes go to the high-precision copy `TailHP` (fixed-point resolution 2^-256): at 2^-192 the
+For d >= 9 the boxes go to the high-precision copy `TailHP` (fixed-point resolution 2^-320): at 2^-192 the
 boxes nearest t0 = 0 fail because the exponentially small error term rounds up to one unit.
 Uses proto.box (same scheme in ball arithmetic) to choose boxes; Lean re-checks everything exactly.
 Writes RamanujanTau/JensenThreshold/Tail/Data{d}.lean."""

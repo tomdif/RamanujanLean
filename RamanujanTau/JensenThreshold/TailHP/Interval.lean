@@ -1,7 +1,7 @@
 /-
 # Fixed-point interval arithmetic with outward rounding (kernel-evaluable)
 
-An interval `I : Iv` is a pair of integers; it denotes `[I.lo / S, I.hi / S]` with `S = 2^256`.
+An interval `I : Iv` is a pair of integers; it denotes `[I.lo / S, I.hi / S]` with `S = 2^320`.
 Every operation rounds outward. `Iv.mem x I` is the real semantics, and each operation has a soundness lemma.
 All operations are on `ℤ`/`ℕ`, so `decide +kernel` evaluates them with GMP-accelerated arithmetic.
 -/

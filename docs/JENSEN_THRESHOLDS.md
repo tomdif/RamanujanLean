@@ -1,4 +1,4 @@
-# Exact Jensen (higher-order Turán) thresholds for p(n) at degrees 6–10
+# Exact Jensen (higher-order Turán) thresholds for p(n) at degrees 6–11
 
 **Result.** Let `J^{d,n}(X) = Σ_{j=0}^{d} C(d,j) p(n+j) X^j`. Then
 
@@ -7,6 +7,7 @@
 * `J^{8,n}` is hyperbolic for every `n ≥ 1269`, and `J^{8,1268}` is not. So **N(8) = 1269** (2026-12-22).
 * `J^{9,n}` is hyperbolic for every `n ≥ 1701`, and `J^{9,1700}` is not. So **N(9) = 1701** (2026-12-22).
 * `J^{10,n}` is hyperbolic for every `n ≥ 2210`, and `J^{10,2209}` is not. So **N(10) = 2210** (2026-12-22).
+* `J^{11,n}` is hyperbolic for every `n ≥ 2787`, and `J^{11,2786}` is not. So **N(11) = 2787** (2026-12-22).
 
 **Convention.** This is the Larson–Wagner convention: `N(d)` is the least `N` with `J^{d,n}` hyperbolic for all
 `n ≥ N`. In it, `N(2) = 25` (Nicolas; DeSalvo–Pak), `N(3) = 94` (Chen–Jia–Wang; Larson–Wagner), and
@@ -36,7 +37,9 @@ large. I searched (Nov 2026) and found no proof of `N(6)` or `N(7)` for `p(n)`. 
 | tail `JensenTail 9 3065` (58 boxes, U ≥ 142, high-precision checker `TailHP`); finite range `1701 ≤ n ≤ 3064` (1364 certificates); Laguerre failure at `x = −635/653` | (1) Lean, axiom-clean (`TailHP.jensen9_tail`, `jensen9_finite`, `jensen9_fails`) |
 | **`N(10) = 2210`**: `J^{10,n}` hyperbolic ∀ `n ≥ 2210`, not at `2209` | **(1) Lean, axiom-clean, unconditional** (`JensenThreshold.jensen10_threshold_unconditional`, 2026-12-22) |
 | tail `JensenTail 10 4400` (95 boxes, U ≥ 165, `TailHP`); finite range `2210 ≤ n ≤ 4399` (2190 certificates); Laguerre failure at `x = −42/43` | (1) Lean, axiom-clean (`TailHP.jensen10_tail`, `jensen10_finite`, `jensen10_fails`) |
-| `N(11..14)` table in FRONTIER_FINDINGS | (4) numerics only |
+| **`N(11) = 2787`**: `J^{11,n}` hyperbolic ∀ `n ≥ 2787`, not at `2786` | **(1) Lean, axiom-clean, unconditional** (`JensenThreshold.jensen11_threshold_unconditional`, 2026-12-22) |
+| tail `JensenTail 11 5800` (168 boxes, U ≥ 190, `TailHP`); finite range `2787 ≤ n ≤ 5799` (3013 certificates); Laguerre failure at `x = −97/99` | (1) Lean, axiom-clean (`TailHP.jensen11_tail`, `jensen11_finite`, `jensen11_fails`) |
+| `N(12..14)` table in FRONTIER_FINDINGS | (4) numerics only |
 
 `#print axioms` for every headline theorem: `[propext, Classical.choice, Quot.sound]`. No `sorry`, no new
 `axiom`, no `native_decide`; all computation is kernel `decide +kernel`. The only analytic input about `p(n)`
@@ -230,7 +233,7 @@ Two changes to the tail checker were needed:
 
 * **Precision.** With the fixed-point resolution `2^-192` of `Tail/Defs`, the three boxes nearest `t₀ = 0`
   (t₀ ≤ 0.0102) fail: the true exponential error `ε` (about 10^-133) rounds up to one unit (about 10^-58) and is then
-  multiplied by `2^k δ^-k ∼ t₀^-27`, giving error terms of 10^3–10^5 at `k = 9`. With `S = 2^256` all 58 boxes pass.
+  multiplied by `2^k δ^-k ∼ t₀^-27`, giving error terms of 10^3–10^5 at `k = 9`. With `S = 2^256` all 58 boxes pass. (`TailHP` now uses `S = 2^320`, raised for degree 11; the degree-9 and degree-10 checks were re-run and pass at `2^320`.)
   `Tail/Defs` is upstream of about 200 other modules (GORZ, Hafner, Selberg, …), so instead of changing `S` there,
   `TailHP/` is a mechanical copy of the soundness chain (`Calculus` … `Cover`) in namespace `JensenThreshold.TailHP`
   with only `S` changed (files identical up to the namespace; checked with `diff`). Degrees 6–8 still use `Tail`.
@@ -252,4 +255,25 @@ was chosen so that U could rise to about 170 without redoing the finite range. A
 with `#eval` of the exact Lean checker (16 min), then kernel-checked per box. Lean times: `Data10` 4 min, `Jensen10`
 8 min (9.4 GB), `TailHP/Check10` 5 min (6.2 GB), `TailHP/Tail10` (with `newton10`) 1 min.
 `#print axioms jensen10_threshold_unconditional`: `[propext, Classical.choice, Quot.sound]`. Modules compiled
+individually with `lake env lean`; no full root `lake build`.
+
+## Degree 11 (2026-12-22)
+
+Reproduction: `python3 gen_tail.py 11 190 adaptive` (166 boxes; U = 185 fails in Python);
+`python3 split_boxes.py 11 2 1 12` (168 boxes, see below); `python3 gen_check.py 11`; `python3 finite_check.py 11`
+(exact Sturm counts for 1 ≤ n < 5800, last failure 2786, 3013 sign certificates, max denominator 943, 9 min);
+`python3 gen_lean.py 11`. The boxes need n₀ = 5487; n₀ = 5800 leaves room for U up to about 195.
+
+The `#eval` screen of the exact Lean checker at `S = 2^256` failed 20 of the 166 boxes:
+
+* boxes 148–165 (the 18 nearest t₀ = 0): the same rounding problem as degree 9, now with `δ^-k ∼ t₀^-33`. All pass
+  at `S = 2^320` (and at 2^384), so `TailHP/Defs` was raised to `S = 2^320`, and the `TailHP` chain and the degree-9 and
+  degree-10 checks were rebuilt and re-checked.
+* boxes 1 and 12: each failed one exact sign test (box 1 at point 3) although the Python ball check reported a margin of
+  about 5·10^4, so the stored points differ from the ones Python checked; not diagnosed further. `split_boxes.py`
+  replaced each with two halves with fresh adaptive points; all four pieces pass.
+
+Lean times: `Data11` 11 min, `Jensen11` 23 min (12.4 GB), `TailHP/Check11` 13 min (168 per-box theorems),
+`TailHP/Tail11` (with `newton11`) 1 min; rebuilt at `S = 2^320`: `Check9` 3 min, `Check10` 6 min.
+`#print axioms jensen{6,…,11}_threshold_unconditional`: `[propext, Classical.choice, Quot.sound]`. Modules compiled
 individually with `lake env lean`; no full root `lake build`.

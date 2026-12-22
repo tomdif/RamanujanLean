@@ -2,7 +2,7 @@
 # The degree-9 tail, via the high-precision checker
 
 `jensen9_tail : JensenTail 9 3065`. Same argument as `Final.tail_of_boxes`, run with the `TailHP` copy of the
-tail checker (fixed-point resolution `2^-256` instead of `2^-192`). At `2^-192` the boxes nearest `t₀ = 0`
+tail checker (fixed-point resolution `2^-320` instead of `2^-192`). At `2^-192` the boxes nearest `t₀ = 0`
 fail: the exponentially small error term rounds up to one unit and is then multiplied by `δ^{-k}`.
 -/
 import RamanujanTau.JensenThreshold.TailHP.Cover

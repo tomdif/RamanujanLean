@@ -1,5 +1,5 @@
 /-
-High-precision copy of `Tail/Defs` (S = 2^256 instead of 2^192), in namespace `JensenThreshold.TailHP`.
+High-precision copy of `Tail/Defs` (S = 2^320 instead of 2^192; it was 2^256 for d = 9, 10 and was raised for d = 11), in namespace `JensenThreshold.TailHP`.
 The `TailHP` folder is a mechanical copy of the `Tail` soundness chain with only `S` changed. It exists so that
 the degree-9 tail, whose boxes near t₀ = 0 need finer fixed-point resolution, can be checked without
 rebuilding the ~200 modules downstream of `Tail/Defs`.
@@ -7,7 +7,7 @@ rebuilding the ~200 modules downstream of `Tail/Defs`.
 /-
 # Computable definitions for the Jensen tail certificate (light imports, no real analysis)
 
-Fixed-point intervals `Iv` (denoting `[lo/S, hi/S]`, `S = 2^256`), the integer `(u,w)`-polynomial data `Pz m`
+Fixed-point intervals `Iv` (denoting `[lo/S, hi/S]`, `S = 2^320`), the integer `(u,w)`-polynomial data `Pz m`
 of the derivatives of `log Mmain`, and the box checker `checkBox`. Soundness: `Interval.lean`, `Model.lean`,
 `Box.lean`.
 -/
@@ -20,7 +20,7 @@ set_option autoImplicit false
 namespace JensenThreshold.TailHP
 
 /-- the scale `2^192`. -/
-def S : ℤ := 2 ^ 256
+def S : ℤ := 2 ^ 320
 
 structure Iv where
   lo : ℤ
