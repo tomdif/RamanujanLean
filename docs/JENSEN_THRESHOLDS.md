@@ -1,9 +1,10 @@
-# Exact Jensen (higher-order Turán) thresholds for p(n) at degrees 6 and 7
+# Exact Jensen (higher-order Turán) thresholds for p(n) at degrees 6, 7 and 8
 
 **Result.** Let `J^{d,n}(X) = Σ_{j=0}^{d} C(d,j) p(n+j) X^j`. Then
 
 * `J^{6,n}` is hyperbolic (all roots real) for every `n ≥ 610`, and `J^{6,609}` is not. So **N(6) = 610**.
 * `J^{7,n}` is hyperbolic for every `n ≥ 908`, and `J^{7,907}` is not. So **N(7) = 908**.
+* `J^{8,n}` is hyperbolic for every `n ≥ 1269`, and `J^{8,1268}` is not. So **N(8) = 1269** (2026-12-22).
 
 **Convention.** This is the Larson–Wagner convention: `N(d)` is the least `N` with `J^{d,n}` hyperbolic for all
 `n ≥ N`. In it, `N(2) = 25` (Nicolas; DeSalvo–Pak), `N(3) = 94` (Chen–Jia–Wang; Larson–Wagner), and
@@ -14,7 +15,7 @@ below independently reproduces `N(2..5)` = 25, 94, 206, 381 exactly.
 **Literature.** Larson–Wagner state (§3, Remark) that their Hankel-determinant method does not reach `d = 6`:
 "A code for d = 6 with s = 16 did not finish within 36 hours". GORZ (PNAS 2019) prove only that the
 polynomials are eventually hyperbolic. Larson–Wagner's general bound `(3d)^{24d}(50d)^{3d²}` is astronomically
-large. I searched (Nov 2026) and found no proof of `N(6)` or `N(7)` for `p(n)`. (The values `N_PL(6) = 102` and
+large. I searched (Nov 2026) and found no proof of `N(6)` or `N(7)` for `p(n)`. (Dec 2026: 610, 908, 1269 are cited as the Griffin–Ono–Rolen–Zagier numerical values in arXiv:2612.05761; a Zenodo record, He 2026, doi:10.5281/zenodo.25026431, claimed exact values to degree 32 but was removed by Zenodo on 2026-12-18 and could not be read.) (The values `N_PL(6) = 102` and
 `N_PL(7) = 136` in the literature are for *plane* partitions.)
 
 ## Evidence levels (updated 2026-11-03: the tail is now formalized)
@@ -27,7 +28,9 @@ large. I searched (Nov 2026) and found no proof of `N(6)` or `N(7)` for `p(n)`. 
 | finite range `610 ≤ n ≤ 1258` (d=6), `908 ≤ n ≤ 1675` (d=7); failures at 609 / 907 | (1) Lean, axiom-clean (`jensen{6,7}_finite`, `jensen{6,7}_fails`) |
 | one-box soundness `Tail.box_sound` (any `d` with the Newton identity) | (1) Lean, axiom-clean |
 | Tails for `d = 2..5` from `n₀ = 198, 380, 643, 973` + exact root counts below (independent re-proof of `N(2..5)`) | (3) ball-arithmetic computation (`tail_cert.py`) + exact Python Sturm counts; not formalized |
-| `N(8..14)` table in FRONTIER_FINDINGS | (4) numerics only |
+| **`N(8) = 1269`**: `J^{8,n}` hyperbolic ∀ `n ≥ 1269`, not at `1268` | **(1) Lean, axiom-clean, unconditional** (`JensenThreshold.jensen8_threshold_unconditional`, 2026-12-22) |
+| tail `JensenTail 8 2300` (36 boxes, U ≥ 123); finite range `1269 ≤ n ≤ 2299` (1031 certificates); Laguerre failure at `x = −65/67` | (1) Lean, axiom-clean (`jensen8_tail`, `jensen8_finite`, `jensen8_fails`) |
+| `N(9..14)` table in FRONTIER_FINDINGS | (4) numerics only |
 
 `#print axioms` for every headline theorem: `[propext, Classical.choice, Quot.sound]`. No `sorry`, no new
 `axiom`, no `native_decide`; all computation is kernel `decide +kernel`. The only analytic input about `p(n)`
@@ -200,3 +203,12 @@ None for d = 6, 7: both thresholds are unconditional, axiom-clean Lean theorems.
 For each degree that needs the Newton identity at that `d`, boxes from `gen_tail.py`, a finite table to `n₀ + d`,
 and a Laguerre point. This has not been done. For `d ≥ 8` the kernel cost of the d = 7 box check (15 min) is the
 main obstacle.
+
+## Degree 8 (2026-12-22)
+
+Reproduction: `python3 tail_cert.py 8 120 adaptive` (ball-arithmetic tail from n ≥ 2189);
+`python3 gen_tail.py 8 123 adaptive` (Lean boxes; the start U = 121 fails the exact Lean checker on its first box, U = 123
+passes); `python3 finite_check.py 8` (exact Sturm counts for 1 ≤ n < 2300, last failure 1268, 1031 sign certificates,
+max denominator 978); `python3 gen_lean.py 8`. Lean: `Tail/Data8`, `Tail/Check8` (`checkBox 8 11 60`, kernel check
+≈ 96 min, 7 GB), `newton8` in `Tail/Newton`, `Data8`, `Jensen8`, `Final.jensen8_tail`, `Final.jensen8_threshold_unconditional`.
+Modules were compiled individually with `lake env lean`; a full root `lake build` has not been run for this update.

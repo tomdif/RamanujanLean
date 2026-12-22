@@ -1,10 +1,10 @@
 /-
-# The exact Jensen thresholds `N(6) = 610` and `N(7) = 908` for the partition function, unconditionally
+# The exact Jensen thresholds `N(6) = 610`, `N(7) = 908` and `N(8) = 1269` for the partition function, unconditionally
 
 * `jensen6_tail : JensenTail 6 1259` and `jensen7_tail : JensenTail 7 1676`: the analytic tail. The proof uses
   the Lean-proved Rademacher/Lehmer bound `|p(n) − Mmain n| ≤ Kc e^{U/2}` (`Rademacher.p_sub_main_le`), Taylor
   bounds along the derivative chain of `log Mmain`, the Leibniz chain for `e^φ`, and a kernel-checked
-  fixed-point interval certificate over 16 (d = 6) and 25 (d = 7) boxes in `t₀ = U(n)^{-1/2}`. The last box
+  fixed-point interval certificate over 16 (d = 6), 25 (d = 7) and 36 (d = 8) boxes in `t₀ = U(n)^{-1/2}`. The last box
   `t₀ ∈ [0, ·]` covers all large `n`.
 * Combined with the kernel-checked finite ranges (`jensen6_finite`, `jensen7_finite`) and the Laguerre
   failures (`jensen6_fails`, `jensen7_fails`).
@@ -12,8 +12,10 @@
 import RamanujanTau.JensenThreshold.Tail.Cover
 import RamanujanTau.JensenThreshold.Tail.Check6
 import RamanujanTau.JensenThreshold.Tail.Check7
+import RamanujanTau.JensenThreshold.Tail.Check8
 import RamanujanTau.JensenThreshold.Jensen6
 import RamanujanTau.JensenThreshold.Jensen7
+import RamanujanTau.JensenThreshold.Jensen8
 
 set_option autoImplicit false
 
@@ -42,6 +44,11 @@ theorem jensen7_tail : JensenTail 7 1676 :=
   tail_of_boxes newton7 boxes7 tmax7 boxes7_ok cover7_ok (by decide) (by decide) (by norm_num)
     (by norm_num [tmax7])
 
+/-- **The degree-8 tail**: `J^{8,n}` is hyperbolic for every `n ≥ 2300`. -/
+theorem jensen8_tail : JensenTail 8 2300 :=
+  tail_of_boxes newton8 boxes8 tmax8 boxes8_ok cover8_ok (by decide) (by decide) (by norm_num)
+    (by norm_num [tmax8])
+
 /-- **`N(6) = 610`**: `J^{6,n}(X) = Σ_{j≤6} C(6,j) p(n+j) X^j` has only real roots for every `n ≥ 610`,
 and `J^{6,609}` does not. -/
 theorem jensen6_threshold_unconditional :
@@ -52,5 +59,10 @@ theorem jensen6_threshold_unconditional :
 theorem jensen7_threshold_unconditional :
     (∀ n, 908 ≤ n → Hyperbolic (jensen 7 n)) ∧ ¬ Hyperbolic (jensen 7 907) :=
   jensen7_threshold jensen7_tail
+
+/-- **`N(8) = 1269`**: `J^{8,n}` has only real roots for every `n ≥ 1269`, and `J^{8,1268}` does not. -/
+theorem jensen8_threshold_unconditional :
+    (∀ n, 1269 ≤ n → Hyperbolic (jensen 8 n)) ∧ ¬ Hyperbolic (jensen 8 1268) :=
+  jensen8_threshold jensen8_tail
 
 end JensenThreshold

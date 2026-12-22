@@ -4,7 +4,7 @@ Exact finite-range verification for the partition Jensen polynomials
 (1) exact real-root counts (sympy count_roots: exact integer Sturm/Vincent, no floating point) for 1 <= n < n0(d);
 (2) for d = 6, 7: rational sign-alternation certificates for N(d) <= n < n0(d) (each verified exactly in
     integer arithmetic) and a Laguerre-inequality failure certificate at n = N(d) - 1, written to certs_d*.json.
-Usage: python3 finite_check.py
+Usage: python3 finite_check.py [d ...]   (default: d = 2..7, certificates for 6, 7)
 """
 import json, sys
 from math import comb
@@ -12,7 +12,7 @@ from fractions import Fraction as Fr
 import sympy as sp
 import mpmath as mp
 
-N0 = {2: 200, 3: 380, 4: 643, 5: 973, 6: 1259, 7: 1676}   # tail certificate start (tail_cert.py)
+N0 = {2: 200, 3: 380, 4: 643, 5: 973, 6: 1259, 7: 1676, 8: 2300}   # tail certificate start (tail_cert.py)
 NMAX = max(N0.values()) + 10
 p = [0]*(NMAX+1); p[0] = 1
 for n in range(1, NMAX+1):
@@ -79,7 +79,8 @@ def laguerre_cert(d, n):
 
 if __name__ == '__main__':
     res = {}
-    for d in range(2, 8):
+    DS = [int(a) for a in sys.argv[1:]] or list(range(2, 8))
+    for d in DS:
         last = None
         for n in range(1, N0[d]):
             if count_real(d, n) != d: last = n
@@ -87,7 +88,7 @@ if __name__ == '__main__':
         print('d=%d: exact root counts for 1 <= n < %d; last non-hyperbolic n = %s  (=> N(d) = %s in the'
               ' "hyperbolic for all n >= N" convention, given the tail certificate from n0 = %d)'
               % (d, N0[d], last, last+1, N0[d]), flush=True)
-    for d in (6, 7):
+    for d in [d for d in DS if d >= 6]:
         Nd = res[d] + 1
         certs = {n: sign_cert(d, n) for n in range(Nd, N0[d])}
         fail = laguerre_cert(d, Nd - 1)
