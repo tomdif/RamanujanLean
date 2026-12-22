@@ -1,4 +1,4 @@
-# Exact Jensen (higher-order Turán) thresholds for p(n) at degrees 6, 7, 8 and 9
+# Exact Jensen (higher-order Turán) thresholds for p(n) at degrees 6–10
 
 **Result.** Let `J^{d,n}(X) = Σ_{j=0}^{d} C(d,j) p(n+j) X^j`. Then
 
@@ -6,6 +6,7 @@
 * `J^{7,n}` is hyperbolic for every `n ≥ 908`, and `J^{7,907}` is not. So **N(7) = 908**.
 * `J^{8,n}` is hyperbolic for every `n ≥ 1269`, and `J^{8,1268}` is not. So **N(8) = 1269** (2026-12-22).
 * `J^{9,n}` is hyperbolic for every `n ≥ 1701`, and `J^{9,1700}` is not. So **N(9) = 1701** (2026-12-22).
+* `J^{10,n}` is hyperbolic for every `n ≥ 2210`, and `J^{10,2209}` is not. So **N(10) = 2210** (2026-12-22).
 
 **Convention.** This is the Larson–Wagner convention: `N(d)` is the least `N` with `J^{d,n}` hyperbolic for all
 `n ≥ N`. In it, `N(2) = 25` (Nicolas; DeSalvo–Pak), `N(3) = 94` (Chen–Jia–Wang; Larson–Wagner), and
@@ -33,7 +34,9 @@ large. I searched (Nov 2026) and found no proof of `N(6)` or `N(7)` for `p(n)`. 
 | tail `JensenTail 8 2300` (36 boxes, U ≥ 123); finite range `1269 ≤ n ≤ 2299` (1031 certificates); Laguerre failure at `x = −65/67` | (1) Lean, axiom-clean (`jensen8_tail`, `jensen8_finite`, `jensen8_fails`) |
 | **`N(9) = 1701`**: `J^{9,n}` hyperbolic ∀ `n ≥ 1701`, not at `1700` | **(1) Lean, axiom-clean, unconditional** (`JensenThreshold.jensen9_threshold_unconditional`, 2026-12-22) |
 | tail `JensenTail 9 3065` (58 boxes, U ≥ 142, high-precision checker `TailHP`); finite range `1701 ≤ n ≤ 3064` (1364 certificates); Laguerre failure at `x = −635/653` | (1) Lean, axiom-clean (`TailHP.jensen9_tail`, `jensen9_finite`, `jensen9_fails`) |
-| `N(10..14)` table in FRONTIER_FINDINGS | (4) numerics only |
+| **`N(10) = 2210`**: `J^{10,n}` hyperbolic ∀ `n ≥ 2210`, not at `2209` | **(1) Lean, axiom-clean, unconditional** (`JensenThreshold.jensen10_threshold_unconditional`, 2026-12-22) |
+| tail `JensenTail 10 4400` (95 boxes, U ≥ 165, `TailHP`); finite range `2210 ≤ n ≤ 4399` (2190 certificates); Laguerre failure at `x = −42/43` | (1) Lean, axiom-clean (`TailHP.jensen10_tail`, `jensen10_finite`, `jensen10_fails`) |
+| `N(11..14)` table in FRONTIER_FINDINGS | (4) numerics only |
 
 `#print axioms` for every headline theorem: `[propext, Classical.choice, Quot.sound]`. No `sorry`, no new
 `axiom`, no `native_decide`; all computation is kernel `decide +kernel`. The only analytic input about `p(n)`
@@ -239,3 +242,14 @@ Lean: `TailHP/Data9`, `TailHP/Check9`, `TailHP/Tail9` (`tail_of_boxes`, `jensen9
 `Final.jensen9_threshold_unconditional`. `#print axioms` for `jensen{6,7,8,9}_threshold_unconditional`:
 `[propext, Classical.choice, Quot.sound]`. Modules were compiled individually with `lake env lean`; a full root
 `lake build` has not been run for this update.
+
+## Degree 10 (2026-12-22)
+
+Reproduction: `python3 gen_tail.py 10 165 adaptive` (95 boxes; U = 160 fails in Python already);
+`python3 gen_check.py 10`; `python3 finite_check.py 10` (exact Sturm counts for 1 ≤ n < 4400, last failure 2209,
+2190 sign certificates, max denominator 901, 5 min); `python3 gen_lean.py 10`. The boxes need only n₀ = 4138; n₀ = 4400
+was chosen so that U could rise to about 170 without redoing the finite range. All 95 boxes were first screened
+with `#eval` of the exact Lean checker (16 min), then kernel-checked per box. Lean times: `Data10` 4 min, `Jensen10`
+8 min (9.4 GB), `TailHP/Check10` 5 min (6.2 GB), `TailHP/Tail10` (with `newton10`) 1 min.
+`#print axioms jensen10_threshold_unconditional`: `[propext, Classical.choice, Quot.sound]`. Modules compiled
+individually with `lake env lean`; no full root `lake build`.
